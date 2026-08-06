@@ -17,7 +17,7 @@ RUN apt-get update && apt-get install -y \
 # Nettoyer le cache apt
 RUN apt-get clean && rm -rf /var/lib/apt/lists/*
 
-# Installer les extensions PHP (y compris pdo_pgsql pour Render)
+# Installer les extensions PHP (pdo_mysql, pdo_pgsql pour Render et Neon)
 RUN docker-php-ext-install pdo_mysql pdo_pgsql mbstring exif pcntl bcmath gd zip
 
 # Activer le module Apache mod_rewrite
@@ -47,8 +47,11 @@ ENV APACHE_DOCUMENT_ROOT /var/www/html/public
 RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/*.conf
 RUN sed -ri -e 's!/var/www/!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/apache2.conf /etc/apache2/conf-available/*.conf
 
-# Exposer le port 80
+# Configurer Apache pour écouter sur le port PORT fourni par Render
+ENV PORT=80
+RUN sed -i 's/80/${PORT}/g' /etc/apache2/sites-available/000-default.conf /etc/apache2/ports.conf
+
 EXPOSE 80
 
-# Script de démarrage pour lancer les migrations puis Apache
-CMD php artisan migrate --force --seed && apache2-foreground
+# Script de démarrage pour configurer le cache, exécuter les migrations puis Apache
+CMD php artisan config:cache && php artisan route:cache && php artisan view:cache && php artisan migrate --force && apache2-foreground
