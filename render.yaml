@@ -1,9 +1,8 @@
 services:
   - type: web
     name: ya-consulting-app
-    runtime: docker
-    dockerfilePath: ./ya-consulting-app/Dockerfile
-    dockerContextDir: ./ya-consulting-app
+    env: docker
+    dockerfilePath: ya-consulting-app/Dockerfile
     healthCheckPath: /
     envVars:
       - key: APP_NAME
