@@ -116,8 +116,7 @@ class ReportController extends Controller
             );
         } else {
             $filePath = $this->generateCsvFile(
-                $month, $year, $monthName, $prevMonthName,
-                $prevData, $monthData
+                $periodMeta, $prevData, $monthData
             );
         }
 
@@ -296,10 +295,12 @@ class ReportController extends Controller
 
     /** @param array $prevData @param array $monthData */
     private function generateCsvFile(
-        int $month, int $year,
-        string $monthName, string $prevMonthName,
-        array $prevData, array $monthData
+        array $periodMeta, array $prevData, array $monthData
     ): string {
+        $month     = $periodMeta['month'];
+        $year      = $periodMeta['year'];
+        $monthName = $periodMeta['monthName'];
+
         $fileName = "reports/rapport_{$year}_" . sprintf('%02d', $month) . '_' . time() . '.csv';
         $handle   = fopen('php://temp', 'r+');
         // Ajout du BOM UTF-8 pour Excel
@@ -310,7 +311,7 @@ class ReportController extends Controller
         fputcsv($handle, [], $delimiter);
 
         $this->writeCsvSummarySection($handle, $delimiter, $monthData);
-        $this->writeCsvComparisonSection($handle, $delimiter, $monthName, $year, $prevMonthName, $prevData, $monthData);
+        $this->writeCsvComparisonSection($handle, $delimiter, $periodMeta, $prevData, $monthData);
         $this->writeCsvProjectsSection($handle, $delimiter, $monthData);
 
         rewind($handle);
@@ -334,8 +335,11 @@ class ReportController extends Controller
     }
 
     private function writeCsvComparisonSection(
-        $handle, string $delimiter, string $monthName, int $year, string $prevMonthName, array $prevData, array $monthData
+        $handle, string $delimiter, array $periodMeta, array $prevData, array $monthData
     ): void {
+        $monthName     = $periodMeta['monthName'];
+        $year          = $periodMeta['year'];
+        $prevMonthName = $periodMeta['prevMonthName'];
         fputcsv($handle, ['2. COMPARAISON MOIS N vs N-1'], $delimiter);
         fputcsv($handle, [
             'Indicateur',

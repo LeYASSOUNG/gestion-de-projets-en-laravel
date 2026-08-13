@@ -45,7 +45,8 @@
                                     @endif
                                 </td>
                                 <td class="px-6 py-4">
-                                    <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                                    <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold
+                                                 bg-indigo-50 text-indigo-700 border border-indigo-200">
                                         {{ $act->description }}
                                     </span>
                                 </td>
