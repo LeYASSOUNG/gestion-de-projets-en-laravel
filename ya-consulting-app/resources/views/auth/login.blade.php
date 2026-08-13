@@ -13,17 +13,12 @@
     <!-- Full-Screen Split Viewport with Corporate Royal Blue & Slate Theme -->
     <div class="min-h-screen w-full grid grid-cols-1 lg:grid-cols-12 relative overflow-y-auto bg-slate-50">
         
-        <!-- Left Column: Rich Royal Corporate Blue Split (50% Split on Desktop, Compact Header on Mobile) -->
+        <!-- Left Column: Image Background with Glassmorphism Overlay (Humanized) -->
         <div class="lg:col-span-6 p-5 sm:p-8 lg:p-14 flex flex-col justify-between relative overflow-hidden
-                    border-b lg:border-b-0 lg:border-r border-blue-900/40 min-h-0 lg:min-h-screen shadow-xl
-                    lg:shadow-2xl"
-             style="background: linear-gradient(135deg, #1e3a8a 0%, #172554 60%, #0f172a 100%);">
-            
-            <!-- Ambient Glowing Light Orbs -->
-            <div class="absolute -top-32 -left-32 w-[550px] h-[550px] pointer-events-none"
-                 style="background-color: rgba(255, 255, 255, 0.08); filter: blur(80px);"></div>
-            <div class="absolute -bottom-32 -right-32 w-[550px] h-[550px] pointer-events-none"
-                 style="background-color: rgba(30, 64, 175, 0.25); filter: blur(80px);"></div>
+                    border-b lg:border-b-0 lg:border-r border-slate-900/40 min-h-0 lg:min-h-screen shadow-xl
+                    lg:shadow-2xl bg-cover bg-center"
+             style="background-image: linear-gradient(rgba(30, 58, 138, 0.85), rgba(15, 23, 42, 0.95)),
+                    url('https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1920&q=80');">
 
             <!-- Top Header & High-Visibility Logo -->
             <div class="relative z-10 flex items-center justify-between lg:block">
@@ -44,11 +39,12 @@
             <div class="relative z-10 my-auto py-4 lg:py-8 space-y-4 lg:space-y-8 max-w-xl">
                 <!-- Tag & Headline -->
                 <div class="space-y-2 lg:space-y-4">
-                    <span class="hidden sm:inline-block text-xs font-extrabold text-white uppercase tracking-widest
-                                 px-4 py-1.5 shadow-md"
-                          style="background-color: rgba(23, 37, 84, 0.8); border: 1px solid rgba(255, 255, 255, 0.3);">
-                        Plateforme de Gestion &amp; Rentabilité
-                    </span>
+                    <div class="hidden sm:inline-flex items-center space-x-2">
+                        <span class="w-1.5 h-1.5 bg-[#fde047] rounded-none"></span>
+                        <span class="text-xs font-extrabold text-blue-100 uppercase tracking-widest">
+                            Plateforme de Gestion &amp; Rentabilité
+                        </span>
+                    </div>
                     <h1 class="text-xl sm:text-3xl lg:text-5xl font-extrabold text-white leading-tight
                                tracking-tight drop-shadow-md">
                         Pilotez vos projets avec une
@@ -66,13 +62,12 @@
                 <!-- 4 Key Feature Items (Desktop only for quick mobile login) -->
                 <div class="hidden lg:grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <!-- Item 1 -->
-                    <div class="flex items-start space-x-3.5 p-4 transition-all group shadow-md"
-                         style="background-color: rgba(15, 23, 42, 0.45); border: 1px solid rgba(255, 255, 255, 0.15);">
-                        <div class="w-10 h-10 flex items-center justify-center flex-shrink-0 font-extrabold
-                                    shadow-md text-white"
-                             style="background-color: #1e40af;">
+                    <div class="flex items-start space-x-3.5 p-4 transition-all group shadow-md bg-white/10
+                                backdrop-blur-md border border-white/20 hover:bg-white/15">
+                        <div class="w-10 h-10 flex items-center justify-center flex-shrink-0 shadow-sm
+                                    text-white bg-white/20">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                       d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0
                                          0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0
                                          0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
@@ -80,18 +75,17 @@
                         </div>
                         <div>
                             <h4 class="text-xs font-bold text-white">Rentabilité Instantanée</h4>
-                            <p class="text-[11px] mt-0.5 text-blue-200">Gain brut &amp; Taux calculés</p>
+                            <p class="text-[11px] mt-0.5 text-blue-100">Gain brut &amp; Taux calculés</p>
                         </div>
                     </div>
 
                     <!-- Item 2 -->
-                    <div class="flex items-start space-x-3.5 p-4 transition-all group shadow-md"
-                         style="background-color: rgba(15, 23, 42, 0.45); border: 1px solid rgba(255, 255, 255, 0.15);">
-                        <div class="w-10 h-10 flex items-center justify-center flex-shrink-0 font-extrabold
-                                    shadow-md text-white"
-                             style="background-color: #1e40af;">
+                    <div class="flex items-start space-x-3.5 p-4 transition-all group shadow-md bg-white/10
+                                backdrop-blur-md border border-white/20 hover:bg-white/15">
+                        <div class="w-10 h-10 flex items-center justify-center flex-shrink-0 shadow-sm
+                                    text-white bg-white/20">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                       d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11
                                          0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1
                                          M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
@@ -99,36 +93,34 @@
                         </div>
                         <div>
                             <h4 class="text-xs font-bold text-white">Gestion des Dépenses</h4>
-                            <p class="text-[11px] mt-0.5 text-blue-200">Catégorisation &amp; justificatifs</p>
+                            <p class="text-[11px] mt-0.5 text-blue-100">Catégorisation &amp; justificatifs</p>
                         </div>
                     </div>
 
                     <!-- Item 3 -->
-                    <div class="flex items-start space-x-3.5 p-4 transition-all group shadow-md"
-                         style="background-color: rgba(15, 23, 42, 0.45); border: 1px solid rgba(255, 255, 255, 0.15);">
-                        <div class="w-10 h-10 flex items-center justify-center flex-shrink-0 font-extrabold
-                                    shadow-md text-white"
-                             style="background-color: #1e40af;">
+                    <div class="flex items-start space-x-3.5 p-4 transition-all group shadow-md bg-white/10
+                                backdrop-blur-md border border-white/20 hover:bg-white/15">
+                        <div class="w-10 h-10 flex items-center justify-center flex-shrink-0 shadow-sm
+                                    text-white bg-white/20">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                       d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0
                                          01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                             </svg>
                         </div>
                         <div>
                             <h4 class="text-xs font-bold text-white">Rapports Automatisés</h4>
-                            <p class="text-[11px] mt-0.5 text-blue-200">Exports PDF &amp; CSV mensuels</p>
+                            <p class="text-[11px] mt-0.5 text-blue-100">Exports PDF &amp; CSV mensuels</p>
                         </div>
                     </div>
 
                     <!-- Item 4 -->
-                    <div class="flex items-start space-x-3.5 p-4 transition-all group shadow-md"
-                         style="background-color: rgba(15, 23, 42, 0.45); border: 1px solid rgba(255, 255, 255, 0.15);">
-                        <div class="w-10 h-10 flex items-center justify-center flex-shrink-0 font-extrabold
-                                    shadow-md text-white"
-                             style="background-color: #1e40af;">
+                    <div class="flex items-start space-x-3.5 p-4 transition-all group shadow-md bg-white/10
+                                backdrop-blur-md border border-white/20 hover:bg-white/15">
+                        <div class="w-10 h-10 flex items-center justify-center flex-shrink-0 shadow-sm
+                                    text-white bg-white/20">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                       d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0
                                          01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622
                                          5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
@@ -136,20 +128,13 @@
                         </div>
                         <div>
                             <h4 class="text-xs font-bold text-white">Sécurité &amp; Traçabilité</h4>
-                            <p class="text-[11px] mt-0.5 text-blue-200">Chiffrement &amp; Journal d'Audit</p>
+                            <p class="text-[11px] mt-0.5 text-blue-100">Chiffrement &amp; Journal d'Audit</p>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Footer Text -->
-            <div class="hidden lg:flex relative z-10 items-center justify-between text-xs pt-4 text-blue-200
-                        border-t border-blue-800/60">
-                <span>&copy; {{ date('Y') }} YA CONSULTING. Tous droits réservés.</span>
-                <span class="text-white font-extrabold px-3 py-1 bg-blue-900 border border-blue-700">
-                    GEST-PRO v1.0
-                </span>
-            </div>
+
         </div>
 
         <!-- Right Column: Form Container (50% Split on Desktop, Centered Content on Mobile) -->

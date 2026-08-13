@@ -38,7 +38,7 @@ return new class extends Migration
             ->forget(config('permission.cache.key'));
     }
 
-    private function createBaseTables(array $tableNames, $teams, array $columnNames): void
+    private function createBaseTables(array $tableNames, bool $teams, array $columnNames): void
     {
         Schema::create($tableNames['permissions'], static function (Blueprint $table) {
             $table->bigIncrements('id');
@@ -66,7 +66,7 @@ return new class extends Migration
     }
 
     private function createModelHasPermissionsTable(
-        array $tableNames, array $columnNames, string $pivotPermission, $teams
+        array $tableNames, array $columnNames, string $pivotPermission, bool $teams
     ): void {
         Schema::create(
             $tableNames['model_has_permissions'],
@@ -109,7 +109,7 @@ return new class extends Migration
     }
 
     private function createModelHasRolesTable(
-        array $tableNames, array $columnNames, string $pivotRole, $teams
+        array $tableNames, array $columnNames, string $pivotRole, bool $teams
     ): void {
         Schema::create(
             $tableNames['model_has_roles'],
