@@ -364,6 +364,9 @@ class ReportController extends Controller
             'Taux de Rentabilité',
             $monthData['profitabilityRate'] . '%',
             $prevData['profitabilityRate'] . '%',
+            ($rateDiff >= 0 ? '+' : '') . $rateDiff . '%',
+        ], $delimiter);
+
         fputcsv($handle, [], $delimiter);
     }
 
