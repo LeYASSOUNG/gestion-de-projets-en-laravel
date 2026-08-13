@@ -22,11 +22,11 @@
                 <div class="flex items-center space-x-3">
                     <h2 class="text-xl font-extrabold text-slate-900">{{ $project->name }}</h2>
                     @if($project->status === 'en_cours')
-                        <span class="inline-flex items-center px-3 py-1 text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap" style="border-radius: 0 !important;">En cours</span>
+                        <span class="inline-flex items-center px-3 py-1 text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap rounded-none">En cours</span>
                     @elseif($project->status === 'en_pause')
-                        <span class="inline-flex items-center px-3 py-1 text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200 whitespace-nowrap" style="border-radius: 0 !important;">En pause</span>
+                        <span class="inline-flex items-center px-3 py-1 text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200 whitespace-nowrap rounded-none">En pause</span>
                     @else
-                        <span class="inline-flex items-center px-3 py-1 text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 whitespace-nowrap" style="border-radius: 0 !important;">Terminé</span>
+                        <span class="inline-flex items-center px-3 py-1 text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 whitespace-nowrap rounded-none">Terminé</span>
                     @endif
                 </div>
                 <p class="text-xs text-slate-500 mt-1">
@@ -184,8 +184,8 @@
                                 <tr class="hover:bg-slate-50 transition-colors">
                                     <td class="py-2.5 font-medium text-slate-800">{{ $exp->date?->format('d/m/Y') }}</td>
                                     <td class="py-2.5">
-                                        <span class="inline-flex items-center px-2 py-0.5 text-[10px] font-bold text-white whitespace-nowrap"
-                                              style="background-color: {{ $exp->category->color ?? '#4B5563' }}; border-radius: 0 !important;">
+                                        <span class="inline-flex items-center px-2 py-0.5 text-[10px] font-bold text-white whitespace-nowrap rounded-none"
+                                              style="background-color: {{ $exp->category->color ?? '#4B5563' }};">
                                             {{ $exp->category->name ?? 'Général' }}
                                         </span>
                                     </td>

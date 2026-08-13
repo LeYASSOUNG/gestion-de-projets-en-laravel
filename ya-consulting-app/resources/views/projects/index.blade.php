@@ -91,11 +91,11 @@
                                 <td class="px-6 py-4 text-slate-600 font-medium">{{ $p->client->name ?? '-' }}</td>
                                 <td class="px-6 py-4">
                                     @if($p->status === 'en_cours')
-                                        <span class="inline-flex items-center px-2.5 py-1 text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap" style="border-radius: 0 !important;">En cours</span>
+                                        <span class="inline-flex items-center px-2.5 py-1 text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap rounded-none">En cours</span>
                                     @elseif($p->status === 'en_pause')
-                                        <span class="inline-flex items-center px-2.5 py-1 text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200 whitespace-nowrap" style="border-radius: 0 !important;">En pause</span>
+                                        <span class="inline-flex items-center px-2.5 py-1 text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200 whitespace-nowrap rounded-none">En pause</span>
                                     @else
-                                        <span class="inline-flex items-center px-2.5 py-1 text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 whitespace-nowrap" style="border-radius: 0 !important;">Terminé</span>
+                                        <span class="inline-flex items-center px-2.5 py-1 text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 whitespace-nowrap rounded-none">Terminé</span>
                                     @endif
                                 </td>
                                 <td class="px-6 py-4 text-right font-medium text-slate-800">
@@ -108,7 +108,7 @@
                                     {{ $p->gross_gain >= 0 ? '+' : '' }}{{ number_format($p->gross_gain, 0, ',', ' ') }} FCFA
                                 </td>
                                 <td class="px-6 py-4 text-right">
-                                    <span class="inline-flex items-center px-2.5 py-1 text-[10px] font-bold whitespace-nowrap {{ $p->profitability_rate >= 0 ? 'bg-amber-50 text-amber-800 border border-amber-300/60' : 'bg-rose-50 text-rose-700 border border-rose-200' }}" style="border-radius: 0 !important;">
+                                    <span class="inline-flex items-center px-2.5 py-1 text-[10px] font-bold whitespace-nowrap rounded-none {{ $p->profitability_rate >= 0 ? 'bg-amber-50 text-amber-800 border border-amber-300/60' : 'bg-rose-50 text-rose-700 border border-rose-200' }}">
                                         {{ $p->profitability_rate }}%
                                     </span>
                                 </td>

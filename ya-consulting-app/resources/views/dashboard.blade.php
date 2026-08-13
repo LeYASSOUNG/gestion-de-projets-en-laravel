@@ -192,11 +192,10 @@
                                         </a>
                                     </td>
                                     <td class="py-3">
-                                        <span class="inline-flex items-center px-2 py-0.5 text-[10px] font-bold border uppercase whitespace-nowrap
+                                        <span class="inline-flex items-center px-2 py-0.5 text-[10px] font-bold border uppercase whitespace-nowrap rounded-none
                                             {{ $p['status'] === 'en_cours' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : '' }}
                                             {{ $p['status'] === 'en_pause' ? 'bg-amber-50 text-amber-700 border-amber-200' : '' }}
-                                            {{ $p['status'] === 'termine' ? 'bg-indigo-50 text-indigo-700 border-indigo-200' : '' }}"
-                                              style="border-radius: 0 !important;">
+                                            {{ $p['status'] === 'termine' ? 'bg-indigo-50 text-indigo-700 border-indigo-200' : '' }}">
                                             {{ str_replace('_', ' ', $p['status']) }}
                                         </span>
                                     </td>
