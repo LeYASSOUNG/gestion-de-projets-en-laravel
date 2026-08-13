@@ -74,8 +74,8 @@
                                     </a>
                                 </td>
                                 <td class="px-6 py-4">
-                                    <span class="inline-flex items-center px-2.5 py-1 text-[11px] font-bold text-white whitespace-nowrap shadow-2xs rounded-none"
-                                          style="background-color: {{ $exp->category->color ?? '#6B7280' }};">
+                                    <span class="badge-category inline-flex items-center px-2.5 py-1 text-[11px] font-bold text-white whitespace-nowrap shadow-2xs rounded-none"
+                                          style="--cat-bg: {{ $exp->category->color ?? '#6B7280' }};">
                                         {{ $exp->category->name ?? 'Non classé' }}
                                     </span>
                                 </td>

@@ -184,8 +184,8 @@
                                 <tr class="hover:bg-slate-50 transition-colors">
                                     <td class="py-2.5 font-medium text-slate-800">{{ $exp->date?->format('d/m/Y') }}</td>
                                     <td class="py-2.5">
-                                        <span class="inline-flex items-center px-2 py-0.5 text-[10px] font-bold text-white whitespace-nowrap rounded-none"
-                                              style="background-color: {{ $exp->category->color ?? '#4B5563' }};">
+                                        <span class="badge-category inline-flex items-center px-2 py-0.5 text-[10px] font-bold text-white whitespace-nowrap rounded-none"
+                                              style="--cat-bg: {{ $exp->category->color ?? '#4B5563' }};">
                                             {{ $exp->category->name ?? 'Général' }}
                                         </span>
                                     </td>

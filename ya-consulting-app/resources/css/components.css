@@ -403,6 +403,7 @@ input, select, textarea {
 .badge-info     { background: rgba(2,132,199,.1);  color: var(--color-info);    }
 .badge-neutral  { background: rgba(100,116,139,.1); color: var(--color-text-muted); }
 .badge-accent   { background: rgba(212,177,84,.15); color: var(--color-accent-dark); }
+.badge-category { background-color: var(--cat-bg, #6b7280); }
 
 /* -- Tables ------------------------------------------------------ */
 .table-container { overflow-x: auto; border-radius: var(--radius-lg); }

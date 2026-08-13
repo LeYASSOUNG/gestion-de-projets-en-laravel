@@ -26,7 +26,7 @@
                 <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow flex items-center justify-between">
                     <div class="flex items-center space-x-3">
                         {{-- Pastille de couleur d'identification de la catégorie --}}
-                        <div class="w-5 h-5 rounded-full shadow-xs flex-shrink-0" style="background-color: <?php echo e($cat->color ?? '#0284c7'); ?>;"></div>
+                        <div class="badge-category w-5 h-5 rounded-full shadow-xs flex-shrink-0" style="--cat-bg: {{ $cat->color ?? '#0284c7' }};"></div>
                         <div>
                             <h4 class="text-sm font-bold text-slate-900">{{ $cat->name }}</h4>
                             <p class="text-[11px] text-slate-500">Poste : <span class="text-indigo-600 font-semibold">{{ $cat->parent_type_label }}</span></p>
