@@ -1,4 +1,13 @@
-/* ── Responsive ─────────────────────────────────────────────────── */
+/**
+ * ==============================================================================
+ * MODULE DE STYLES : ADAPTATIONS RESPONSIVE (RESPONSIVE.CSS) — YA CONSULTING
+ * ==============================================================================
+ * Définit les règles Media Queries pour l'affichage réactif sur tablettes et mobiles :
+ * réorganisation des grilles (grid-cols-1/2), tiroir mobile de la barre latérale
+ * et ajustements de padding/margin pour petits écrans.
+ */
+
+/* ── Responsive Enhancements ────────────────────────────────────── */
 @media (max-width: 1024px) {
   .grid-4 { grid-template-columns: 1fr 1fr; }
 }
@@ -13,15 +22,14 @@
   .sidebar.open { transform: translateX(0); width: 260px; }
   #sidebar-toggle { display: inline-flex !important; }
   .sidebar-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(10, 19, 36, 0.6);
-  z-index: 199;
-
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
-  transition: all 0.3s ease;
-}
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 19, 36, 0.6);
+    z-index: 199;
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    transition: all 0.3s ease;
+  }
   .app-main { margin-left: 0; }
   .form-grid { grid-template-columns: 1fr; }
   .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
@@ -30,30 +38,30 @@
   .card-body  { padding: var(--space-md) var(--space-lg) !important; }
   .card-header { padding: var(--space-md) var(--space-lg) !important; }
 
-  /* Tableaux scrollables sur mobile */
-  .table-container {
-  width: 100%;
-  overflow-x: auto;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--color-border-light);
-}
+  /* Tableaux scrollables sur mobile avec toucher fluide */
+  .table-container,
+  .overflow-x-auto {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--color-border-light);
+  }
 
-/* Custom Scrollbar pour le conteneur de tableau */
-.table-container::-webkit-scrollbar {
-  height: 8px;
-}
-.table-container::-webkit-scrollbar-track {
-  background: var(--color-bg-light);
-  border-radius: 4px;
-}
-.table-container::-webkit-scrollbar-thumb {
-  background: var(--color-border);
-  border-radius: 4px;
-}
-.table-container::-webkit-scrollbar-thumb:hover {
-  background: var(--color-text-muted);
-}
-  .table, .modern-table { min-width: 600px; }
+  /* Custom Scrollbar pour le conteneur de tableau */
+  .table-container::-webkit-scrollbar,
+  .overflow-x-auto::-webkit-scrollbar {
+    height: 6px;
+  }
+  .table-container::-webkit-scrollbar-track,
+  .overflow-x-auto::-webkit-scrollbar-track {
+    background: var(--color-bg-light);
+  }
+  .table-container::-webkit-scrollbar-thumb,
+  .overflow-x-auto::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+  }
+  
+  .table, .modern-table { min-width: 550px; }
 
   [style*="grid-column"] { grid-column: auto !important; }
 
@@ -82,7 +90,6 @@
     text-align: center;
   }
 
-
   .filters-bar, .modern-filters {
     flex-direction: column;
     align-items: stretch;
@@ -97,6 +104,41 @@
   .analytics-card { min-width: 0; }
 }
 
+@media (max-width: 640px) {
+  /* En-tête mobile compact et lisible */
+  header {
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+  }
+  
+  /* Titre tronqué si écran très étroit */
+  header h2 {
+    font-size: 1.125rem !important;
+    max-width: 160px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Adapter les boutons d'action des formulaires sur 100% de largeur */
+  .form-actions,
+  div[class*="flex justify-end"] {
+    flex-direction: column-reverse;
+    gap: 0.5rem;
+  }
+
+  div[class*="flex justify-end"] > * {
+    width: 100% !important;
+    text-align: center;
+    justify-content: center;
+  }
+
+  /* Modales parfaitement centrées sur mobile */
+  .fixed.inset-0.flex {
+    padding: 0.75rem !important;
+  }
+}
+
 @media (max-width: 480px) {
   :root {
     --space-xl: 1.5rem;
@@ -107,23 +149,17 @@
   .card-body  { padding: var(--space-md) !important; }
   .card-header { padding: var(--space-sm) var(--space-md) !important; }
 
-  .table-container {
-    margin: 0 -var(--space-md);
-    padding: 0 var(--space-md);
-    width: calc(100% + calc(var(--space-md) * 2));
-  }
-
   .page-header-actions { flex-direction: column; width: 100%; }
   .page-header-actions > * { width: 100% !important; justify-content: center; }
   .form-section { flex-wrap: wrap; }
   .topbar-user-role { display: none; }
   .format-cards { grid-template-columns: 1fr; }
 
-  .text-gradient { font-size: 1.5rem !important; }
-  h1 { font-size: 1.5rem !important; }
-  .kpi-value { font-size: 1.5rem !important; }
-  .modal-card { width: calc(100% - 24px) !important; margin: 12px; }
-  .modal-overlay { padding: 12px; }
+  .text-gradient { font-size: 1.35rem !important; }
+  h1 { font-size: 1.35rem !important; }
+  .kpi-value { font-size: 1.35rem !important; }
+  .modal-card { width: calc(100% - 16px) !important; margin: 8px; }
+  .modal-overlay { padding: 8px; }
 }
 
 /* Modal overlay scroll support */
@@ -176,8 +212,8 @@ div[style*="position: fixed"][style*="z-index: 1000"] {
 .avatar-lg  { width: 52px; height: 52px; font-size: 1.1rem; }
 .avatar-xl  { width: 64px; height: 64px; font-size: 1.35rem; }
 
-.avatar-primary  { background: linear-gradient(135deg, #0F1C33, #1A2B4A); color: #D4B154; }
-.avatar-gold     { background: var(--gradient-gold); color: #0F1C33; }
+.avatar-primary  { background: linear-gradient(135deg, #1E3A8A, #1E40AF); color: #D4B154; }
+.avatar-gold     { background: var(--gradient-gold); color: #1E3A8A; }
 .avatar-blue     { background: linear-gradient(135deg, #0284C7, #0EA5E9); color: white; }
 .avatar-emerald  { background: linear-gradient(135deg, #059669, #10B981); color: white; }
 .avatar-purple   { background: var(--gradient-purple); color: white; }
@@ -198,7 +234,7 @@ div[style*="position: fixed"][style*="z-index: 1000"] {
   font-family: var(--font-body);
 }
 
-.role-admin        { background: rgba(15,28,51,.1);  color: #0F1C33; }
+.role-admin        { background: rgba(30,58,138,.1);  color: #1E3A8A; }
 .role-chef_projet  { background: rgba(212,177,84,.15); color: #8B6A1A; }
 .role-collaborateur{ background: rgba(2,132,199,.1);  color: #0284C7; }
 .role-client       { background: rgba(5,150,105,.1);  color: #059669; }

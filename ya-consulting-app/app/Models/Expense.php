@@ -15,7 +15,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int         $id
  * @property int         $project_id              Projet associé
  * @property int         $category_id             Catégorie de la dépense
- * @property \Carbon     $date                    Date de la dépense
+ * @property \Illuminate\Support\Carbon $date                    Date de la dépense
  * @property float       $amount                  Montant (chiffré en BDD)
  * @property string|null $description             Description libre
  * @property string|null $receipt_path            Chemin du justificatif stocké

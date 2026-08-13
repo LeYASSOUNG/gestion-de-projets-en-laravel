@@ -38,7 +38,7 @@ class ReportController extends Controller
      * Affiche la liste des rapports mensuels générés, avec pagination.
      * Prépare également les données nécessaires aux filtres (mois et années disponibles).
      */
-    public function index(Request $request): Response
+    public function index(Request $request)
     {
         $query = MonthlyReport::with('generator')
             ->orderBy('year', 'desc')
@@ -50,32 +50,19 @@ class ReportController extends Controller
 
         $reports = $query->paginate(15);
 
-        // Noms des mois en français
         $months = [
             1 => 'Janvier', 2 => 'Février', 3 => 'Mars', 4 => 'Avril',
             5 => 'Mai', 6 => 'Juin', 7 => 'Juillet', 8 => 'Août',
             9 => 'Septembre', 10 => 'Octobre', 11 => 'Novembre', 12 => 'Décembre'
         ];
 
-        // Obtenir les années disponibles à partir des dépenses et projets
         $years = collect([Carbon::now()->year]);
         $projectYears = Project::whereNotNull('start_date')->get()->map(fn($p) => $p->start_date->year);
         $expenseYears = Expense::whereNotNull('date')->get()->map(fn($e) => $e->date->year);
         $years = $years->merge($projectYears)->merge($expenseYears)->unique()->sortDesc()->values();
 
-        return Inertia::render('Reports/Index', [
-            'reports' => $reports->through(fn ($r) => [
-                'id'             => $r->id,
-                'name'           => $r->name,
-                'month'          => $months[$r->month] ?? $r->month,
-                'year'           => $r->year,
-                'total_budget'   => $r->total_budget,
-                'total_expenses' => $r->total_expenses,
-                'net_profit'     => $r->net_profit,
-                'file_type'      => $r->file_type,
-                'generated_by'   => $r->generator?->name ?? 'Système',
-                'generated_at'   => $r->generated_at->format('d/m/Y H:i'),
-            ]),
+        return view('reports.index', [
+            'reports' => $reports,
             'months'  => $months,
             'years'   => $years,
         ]);

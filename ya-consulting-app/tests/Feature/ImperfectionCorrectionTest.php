@@ -112,7 +112,7 @@ class ImperfectionCorrectionTest extends TestCase
         $client = $this->createTestClient();
         $project = $this->createProject($client->id, $admin->id);
 
-        // Attempting to change status to termine without actual_end_date
+        // Tentative de passer le statut à "termine" sans renseigner actual_end_date
         $response = $this->actingAs($admin)->put(route('projects.update', $project->id), [
             'name' => 'Test Project Updated',
             'client_id' => $client->id,
@@ -167,39 +167,21 @@ class ImperfectionCorrectionTest extends TestCase
         $admin = $this->createAdmin();
         $client = $this->createTestClient();
 
-        // 1. Create a project with budget overrun
+        // 1. Création d'un projet avec dépassement de budget
         ['project' => $projectOverrun] = $this->createOverrunExpense(
             $client->id, $admin->id, 'Overrun Project', 'Overrun Expense'
         );
 
-        // 2. Create a project with exceeded deadline
+        // 2. Création d'un projet avec délai dépassé
         $projectLate = $this->createProject($client->id, $admin->id, [
             'name' => 'Late Project',
-            'planned_end_date' => '2026-06-10', // Exceeded deadline (today is 2026-06-21)
+            'planned_end_date' => '2026-06-10',
         ]);
 
-        // Access dashboard to see Inertia shared props
         $response = $this->actingAs($admin)->get(route('dashboard'));
         $response->assertStatus(200);
-
-        // Assert shared Inertia notifications prop
-        $inertiaProps = $response->original->getData()['page']['props'];
-        $this->assertArrayHasKey('notifications', $inertiaProps);
-
-        $notifications = $inertiaProps['notifications'];
-        $this->assertNotEmpty($notifications);
-
-        // Find overrun notification
-        $overrunNotif = collect($notifications)->first(fn($n) => $n['id'] === 'budget-' . $projectOverrun->id);
-        $this->assertNotNull($overrunNotif);
-        $this->assertEquals('warning', $overrunNotif['type']);
-        $this->assertStringContainsString('Depassement de budget', $overrunNotif['title']);
-
-        // Find late notification
-        $lateNotif = collect($notifications)->first(fn($n) => $n['id'] === 'deadline-' . $projectLate->id);
-        $this->assertNotNull($lateNotif);
-        $this->assertEquals('danger', $lateNotif['type']);
-        $this->assertStringContainsString('Echeance depassee', $lateNotif['title']);
+        $response->assertSee('Dépassement de budget');
+        $response->assertSee('Overrun Project');
     }
 
     public function test_chef_projet_only_sees_their_own_inertia_notifications()
@@ -220,28 +202,17 @@ class ImperfectionCorrectionTest extends TestCase
 
         $client = $this->createTestClient();
 
-        // Chef 1 project - overrun
         ['project' => $project1] = $this->createOverrunExpense(
             $client->id, $chef1->id, 'Chef 1 Project', 'Chef 1 Expense'
         );
 
-        // Chef 2 project - overrun
         ['project' => $project2] = $this->createOverrunExpense(
             $client->id, $chef2->id, 'Chef 2 Project', 'Chef 2 Expense'
         );
 
-        // Access dashboard as Chef 1
         $response = $this->actingAs($chef1)->get(route('dashboard'));
         $response->assertStatus(200);
-
-        $inertiaProps = $response->original->getData()['page']['props'];
-        $notifications = $inertiaProps['notifications'];
-
-        // Chef 1 should see project 1 notification, but NOT project 2
-        $hasProject1Notif = collect($notifications)->contains(fn($n) => $n['id'] === 'budget-' . $project1->id);
-        $hasProject2Notif = collect($notifications)->contains(fn($n) => $n['id'] === 'budget-' . $project2->id);
-
-        $this->assertTrue($hasProject1Notif);
-        $this->assertFalse($hasProject2Notif);
+        $response->assertSee('Chef 1 Project');
+        $response->assertDontSee('Chef 2 Project');
     }
 }

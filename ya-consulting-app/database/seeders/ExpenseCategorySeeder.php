@@ -5,8 +5,17 @@ namespace Database\Seeders;
 use Illuminate\Database\Seeder;
 use App\Models\ExpenseCategory;
 
+/**
+ * Seeder des Catégories de Dépenses par Défaut.
+ *
+ * Initialise le référentiel des catégories de dépenses réparties dans les 4 familles :
+ * Main d'œuvre, Matériel, Transport et Autres coûts.
+ */
 class ExpenseCategorySeeder extends Seeder
 {
+    /**
+     * Exécute le seeder des catégories de dépenses.
+     */
     public function run(): void
     {
         $categories = [
@@ -39,3 +48,4 @@ class ExpenseCategorySeeder extends Seeder
         $this->command->info('✅ Catégories de dépenses créées (' . count($categories) . ')');
     }
 }
+

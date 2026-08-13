@@ -10,16 +10,30 @@ use Illuminate\Support\Facades\Auth;
 use Inertia\Inertia;
 use Inertia\Response;
 
+/**
+ * Contrôleur d'Authentification (Sessions Utilisateurs).
+ *
+ * Gère l'affichage du formulaire de connexion, la validation des identifiants
+ * et la déconnexion avec réinitialisation sécurisée de la session HTTP.
+ */
 class AuthenticatedSessionController extends Controller
 {
-    public function create(): Response
+    /**
+     * Affiche la vue du formulaire de connexion.
+     *
+     * @return \Illuminate\View\View
+     */
+    public function create()
     {
-        return Inertia::render('Auth/Login', [
-            'canResetPassword' => true,
-            'status' => session('status'),
-        ]);
+        return view('auth.login');
     }
 
+    /**
+     * Traite la tentative de connexion de l'utilisateur.
+     *
+     * @param LoginRequest $request
+     * @return RedirectResponse
+     */
     public function store(LoginRequest $request): RedirectResponse
     {
         $request->authenticate();
@@ -28,6 +42,12 @@ class AuthenticatedSessionController extends Controller
         return redirect()->intended(route('dashboard', absolute: false));
     }
 
+    /**
+     * Déconnecte l'utilisateur et détruit la session active.
+     *
+     * @param Request $request
+     * @return RedirectResponse
+     */
     public function destroy(Request $request): RedirectResponse
     {
         Auth::guard('web')->logout();
@@ -37,3 +57,4 @@ class AuthenticatedSessionController extends Controller
         return redirect('/');
     }
 }
+

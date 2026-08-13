@@ -7,26 +7,26 @@ use App\Models\Project;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Inertia\Inertia;
 
+/**
+ * Contrôleur de gestion des Paiements / Encaissements Clients.
+ *
+ * Permet aux utilisateurs autorisés (Admin, Chef de projet) d'enregistrer
+ * et de supprimer des encaissements effectués par les clients sur les projets.
+ */
 class PaymentController extends Controller
 {
     use AuthorizesRequests;
 
     /**
-     * Affiche le formulaire de création d'un paiement pour un projet donné.
-     */
-    public function createForProject(Project $project)
-    {
-        $this->authorize('update', $project);
-
-        return Inertia::render('Payments/Create', [
-            'project' => $project->only('id', 'name', 'budget', 'total_paid', 'balance_due'),
-        ]);
-    }
-
-    /**
-     * Enregistre le nouveau paiement.
+     * Enregistre un nouveau versement client pour un projet donné.
+     *
+     * Valide les données saisies, vérifie l'autorisation d'accès au projet,
+     * crée l'enregistrement de paiement (montant chiffré) et consigne l'action
+     * dans le journal d'audit.
+     *
+     * @param Request $request
+     * @return \Illuminate\Http\RedirectResponse
      */
     public function store(Request $request)
     {
@@ -55,7 +55,13 @@ class PaymentController extends Controller
     }
 
     /**
-     * Supprime un paiement.
+     * Annule/supprime un paiement enregistré.
+     *
+     * Seuls les utilisateurs autorisés à modifier le projet rattaché peuvent
+     * supprimer un encaissement. L'action est journalisée dans le journal d'audit.
+     *
+     * @param Payment $payment
+     * @return \Illuminate\Http\RedirectResponse
      */
     public function destroy(Payment $payment)
     {
@@ -71,3 +77,4 @@ class PaymentController extends Controller
         return back()->with('success', 'Paiement supprimé.');
     }
 }
+

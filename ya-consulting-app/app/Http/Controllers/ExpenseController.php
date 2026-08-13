@@ -43,17 +43,15 @@ class ExpenseController extends Controller
      * IMPORTANT : La recherche sur le montant (chiffré) ne peut pas se faire en SQL.
      * On effectue alors une pagination manuelle en PHP pour les recherches numériques.
      */
-    public function index(Request $request): Response
+    public function index(Request $request)
     {
         $this->authorize('viewAny', Expense::class);
 
-        // Eager loading des relations pour éviter le problème N+1
         $query = Expense::with(['project', 'category', 'creator']);
 
         /** @var \App\Models\User $user */
         $user = Auth::user();
 
-        // Restriction chef de projet : uniquement les dépenses de SES projets
         if ($user && $user->hasRole('chef_projet')) {
             $query->whereHas('project', function ($q) {
                 $q->where(self::COL_CREATED_BY, Auth::id());
@@ -64,7 +62,6 @@ class ExpenseController extends Controller
             });
         }
 
-        // ─── Application des filtres ───────────────────────────────
         if ($request->filled('project_id')) {
             $query->where(self::COL_PROJECT_ID, $request->project_id);
         }
@@ -82,16 +79,12 @@ class ExpenseController extends Controller
         $isNumericSearch = $request->filled('search') && is_numeric($search);
 
         if ($isNumericSearch) {
-            // PROBLÈME : le champ `amount` est chiffré en BDD, donc impossible de faire
-            // un WHERE LIKE en SQL. Solution : charger toutes les dépenses en mémoire,
-            // les déchiffrer via Eloquent, filtrer en PHP puis paginer manuellement.
             $allExpenses = $query->latest('date')->get();
             $filteredExpenses = $allExpenses->filter(function ($expense) use ($search) {
                 return str_contains(strtolower($expense->description ?? ''), strtolower($search))
                     || str_contains((string) $expense->amount, $search);
             });
 
-            // Pagination manuelle sur la collection filtrée
             $currentPage = \Illuminate\Pagination\LengthAwarePaginator::resolveCurrentPage();
             $perPage = 15;
             $currentItems = $filteredExpenses->slice(($currentPage - 1) * $perPage, $perPage)->values();
@@ -102,9 +95,8 @@ class ExpenseController extends Controller
                 $currentPage,
                 ['path' => \Illuminate\Pagination\LengthAwarePaginator::resolveCurrentPath()]
             );
-            $expenses->appends($request->all()); // Préserve les filtres dans les liens de pagination
+            $expenses->appends($request->all());
         } else {
-            // Recherche textuelle classique sur la description via SQL (montant non ciblé)
             if ($request->filled('search')) {
                 $query->where(self::COL_DESCRIPTION, 'like', '%' . $search . '%');
             }
@@ -113,7 +105,6 @@ class ExpenseController extends Controller
                 ->withQueryString();
         }
 
-        // Projets pour le filtre déroulant : limité aux projets du chef de projet si applicable
         $projectsQuery = Project::query();
         if ($user && $user->hasRole('chef_projet')) {
             $projectsQuery->where(self::COL_CREATED_BY, Auth::id());
@@ -122,7 +113,7 @@ class ExpenseController extends Controller
         }
         $projects = $projectsQuery->orderBy(self::COL_NAME)->get(['id', self::COL_NAME]);
 
-        return Inertia::render('Expenses/Index', [
+        return view('expenses.index', [
             'expenses'   => $expenses,
             'projects'   => $projects,
             'categories' => ExpenseCategory::orderBy(self::COL_NAME)->get(['id', self::COL_NAME, 'color']),
@@ -130,47 +121,31 @@ class ExpenseController extends Controller
         ]);
     }
 
-    /**
-     * Affiche le formulaire de création d'une dépense.
-     * La liste des projets est filtrée selon le rôle de l'utilisateur.
-     */
-    public function create(): Response
+    public function create()
     {
         $this->authorize('create', Expense::class);
 
-        return Inertia::render('Expenses/Create', [
-            'projects'   => $this->authorizedProjectsQuery()
+        return view('expenses.create', [
+            'projects'         => $this->authorizedProjectsQuery()
                 ->orderBy(self::COL_NAME)
                 ->get(['id', self::COL_NAME, 'budget']),
-            'categories' => ExpenseCategory::orderBy(self::COL_NAME)->get(['id', self::COL_NAME]),
-        ]);
-    }
-
-    /**
-     * Affiche le formulaire de création d'une dépense pré-rempli avec un projet.
-     * Appelé depuis la page de détail d'un projet (bouton "Ajouter une dépense").
-     *
-     * Double vérification : l'utilisateur doit pouvoir créer une dépense ET voir le projet.
-     */
-    public function createForProject(Project $project): Response
-    {
-        $this->authorize('create', Expense::class);
-        $this->authorize('view', $project); // Double protection : vérifier l'accès au projet
-
-        return Inertia::render('Expenses/Create', [
-            'projects'         => [$project->only(['id', self::COL_NAME, 'budget'])],
-            'selected_project' => $project->only(['id', self::COL_NAME]),
+            'selected_project' => null,
             'categories'       => ExpenseCategory::orderBy(self::COL_NAME)->get(['id', self::COL_NAME]),
         ]);
     }
 
-    /**
-     * Enregistre une nouvelle dépense en base de données.
-     *
-     * Validations métier supplémentaires :
-     * - La date de dépense doit être dans la période du projet (entre start_date et actual_end_date).
-     * - Si un justificatif est joint, il est stocké dans le dossier `receipts/` du stockage public.
-     */
+    public function createForProject(Project $project)
+    {
+        $this->authorize('create', Expense::class);
+        $this->authorize('view', $project);
+
+        return view('expenses.create', [
+            'projects'         => [$project],
+            'selected_project' => $project,
+            'categories'       => ExpenseCategory::orderBy(self::COL_NAME)->get(['id', self::COL_NAME]),
+        ]);
+    }
+
     public function store(Request $request)
     {
         $this->authorize('create', Expense::class);
@@ -179,38 +154,32 @@ class ExpenseController extends Controller
 
         $project = Project::findOrFail($validated['project_id']);
 
-        // Vérification de l'ownership : l'utilisateur peut-il modifier CE projet ?
         $this->authorize('update', $project);
 
         if ($error = $this->validateExpenseDate($validated['date'], $project)) {
             return back()->withErrors($error);
         }
 
-        // ─── Gestion du justificatif ──────────────────────────────
         $receiptPath = null;
         $receiptOriginalName = null;
 
         if ($request->hasFile('receipt')) {
             $file = $request->file('receipt');
-            // Stockage sur le disque 'local' (privé) → NON accessible publiquement.
-            // Les justificatifs sont servis via la route protégée 'expenses.receipt'.
             $receiptPath = $file->store('receipts', 'local');
             $receiptOriginalName = $file->getClientOriginalName();
         }
 
-        // ─── Création de la dépense ───────────────────────────────
         $expense = Expense::create([
             'project_id'            => $validated['project_id'],
             'category_id'           => $validated['category_id'],
             'date'                  => $validated['date'],
-            'amount'                => $validated['amount'], // Sera chiffré automatiquement par le cast
+            'amount'                => $validated['amount'],
             'description'           => $validated['description'],
             'receipt_path'          => $receiptPath,
             'receipt_original_name' => $receiptOriginalName,
             'created_by'            => Auth::id(),
         ]);
 
-        // Journalisation avec la propriété 'project' pour contexte dans le log d'audit
         activity()->causedBy(Auth::user())
             ->performedOn($expense)
             ->withProperty('project', $project->name)
@@ -220,14 +189,11 @@ class ExpenseController extends Controller
             ->with('success', 'Dépense enregistrée avec succès.');
     }
 
-    /**
-     * Affiche le formulaire d'édition d'une dépense existante.
-     */
-    public function edit(Expense $expense): Response
+    public function edit(Expense $expense)
     {
         $this->authorize('update', $expense);
 
-        return Inertia::render('Expenses/Edit', [
+        return view('expenses.edit', [
             'expense'    => $expense,
             'projects'   => $this->authorizedProjectsQuery()
                 ->orderBy(self::COL_NAME)

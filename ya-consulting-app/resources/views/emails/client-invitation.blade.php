@@ -1,3 +1,11 @@
+{{-- 
+    ==============================================================================
+    MODELE D'EMAIL : INVITATION DE CRÉATION D'ESPACE CLIENT — YA CONSULTING
+    ==============================================================================
+    Email HTML envoyé aux clients de YA CONSULTING contenant un lien d'invitation
+    signé cryptographiquement (URL signée temporaire) pour leur permettre d'activer
+    leur compte et de consulter leurs projets en lecture seule.
+--}}
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -20,7 +28,7 @@
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
         }
         .header {
-            background-color: #0f1c33;
+            background-color: #1e3a8a;
             padding: 30px 20px;
             text-align: center;
         }

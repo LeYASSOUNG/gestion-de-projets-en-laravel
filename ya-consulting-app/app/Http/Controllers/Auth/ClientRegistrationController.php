@@ -8,8 +8,6 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
-use Inertia\Inertia;
-use Inertia\Response;
 use Illuminate\Http\RedirectResponse;
 
 class ClientRegistrationController extends Controller
@@ -18,15 +16,10 @@ class ClientRegistrationController extends Controller
      * Affiche le formulaire d'inscription pour un client spécifique.
      * Cette route est protégée par un lien signé (middleware 'signed').
      */
-    public function create(Request $request, Client $client): Response
+    public function create(Request $request, Client $client)
     {
-        // On passe les infos du client à la vue Vue.js
-        return Inertia::render('Auth/ClientRegister', [
-            'client' => [
-                'id' => $client->id,
-                'name' => $client->name,
-            ],
-            // On peut pré-remplir l'email si le client a un email de contact
+        return view('auth.client-register', [
+            'client' => $client,
             'defaultEmail' => $client->contact_email,
             'submitUrl' => $request->fullUrl(),
         ]);

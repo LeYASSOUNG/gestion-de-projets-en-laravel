@@ -1,3 +1,11 @@
+/**
+ * ==============================================================================
+ * MODULE DE STYLES : TABLES & FORMULAIRES (FORMS.CSS) — YA CONSULTING
+ * ==============================================================================
+ * Définit les règles de mise en page des tableaux de données (tables HTML)
+ * ainsi que le style unifié des champs de formulaire, selects, labels et inputs.
+ */
+
 .table {
   font-size: .875rem;
 }
@@ -72,6 +80,19 @@
 
 .form-control:hover:not(:focus) {
   border-color: rgba(212,177,84,.4);
+}
+
+/* Bulletproof Icon Inputs */
+.input-with-icon {
+  padding-left: 3.5rem !important;
+}
+.input-icon-left {
+  position: absolute !important;
+  left: 1.15rem !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  pointer-events: none !important;
+  z-index: 10 !important;
 }
 
 .form-error {

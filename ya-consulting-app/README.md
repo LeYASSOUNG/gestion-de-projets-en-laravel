@@ -1,49 +1,66 @@
 # YA CONSULTING Project Manager — Application Web
 
-Cette application web est la solution interne de gestion opérationnelle et financière de **YA CONSULTING**. Elle permet d'enregistrer les projets, d'associer des clients, de saisir les dépenses par catégorie (avec justificatifs) et de générer des rapports de rentabilité.
+Cette application web est la solution interne de gestion opérationnelle et financière de **YA CONSULTING**. Elle permet d'enregistrer et suivre les projets, d'inviter et associer des clients, de suivre les paiements clients, de saisir les dépenses par catégorie (avec archivage des pièces justificatives) et de générer des rapports de rentabilité et d'audit.
 
 ---
 
 ## 🛠️ Stack Technique
 
-*   **Backend** : Laravel 11.x (PHP 8.2+)
-*   **Frontend** : Vue.js 3 (Composition API)
-*   **Lien SPA** : Inertia.js (Pas d'API REST séparée)
-*   **Base de Données** : SQLite (idéal pour le développement local)
-*   **Styles CSS** : Tailwind CSS
-*   **Rapports PDF** : Barryvdh/laravel-dompdf
-*   **Rôles & Permissions** : Spatie Laravel-Permission
-*   **Journal d'Audit** : Spatie Laravel-Activitylog
-*   **Serveur de dev** : Vite.js
+* **Backend** : Laravel 11.x (PHP 8.2+)
+* **Frontend** : Blade Templates + Alpine.js + Tailwind CSS 3.4
+* **Visualisation & Graphiques** : ApexCharts (`vue3-apexcharts` / JS)
+* **Base de Données** : SQLite (par défaut pour le dev local) / Compatible MySQL & PostgreSQL
+* **Génération de PDF** : Barryvdh/laravel-dompdf
+* **Rôles & Permissions** : Spatie Laravel-Permission
+* **Journal d'Audit** : Spatie Laravel-Activitylog
+* **Serveur de dev unifié** : Concurrently via `composer run dev` (Laravel serve, Queue listener, Pail, Vite)
 
 ---
 
 ## ✨ Fonctionnalités Majeures
 
-1.  **Gestion des Rôles & Autorisations** :
-    *   `admin` (accès total)
-    *   `chef_projet` (ne peut voir/modifier que ses propres projets)
-    *   `collaborateur` (lecture seule globale)
-2.  **Suivi de Projets** : Budget initial, statut (en cours, en pause, terminé), date de fin prévisionnelle et réelle, contact fournisseur.
-    *   🚨 **Système d'alerte proactive** : Notification et mise en évidence visuelle (cloche) dès qu'un projet dépasse **80% de son budget alloué**.
-3.  **Gestion Financière (Dépenses)** : Saisie catégorisée des dépenses, calcul de rentabilité automatique (Gain Brut, Taux de rentabilité %), stockage de justificatifs de paiement (PDF, images).
-4.  **Rapports Statistiques & Graphiques** :
-    *   Dashboard réactif (ApexCharts) avec :
-        *   Graphique comparatif : Budget alloué vs Dépenses réelles pour le top 10 des projets.
-        *   Répartition des coûts par catégorie (Donut).
-        *   Tendances mensuelles des dépenses (Barres).
-    *   Génération de rapports mensuels PDF / CSV avec comparatifs N vs N-1.
-5.  **Audit Complet** : Suivi rigoureux de toutes les actions sensibles (créations, éditions, suppressions) via un journal d'activité.
+1. **Gestion des Rôles & Autorisations (Spatie)** :
+   * `admin` (accès total : gestion des utilisateurs, catégories, journal d'audit, projets, dépenses, paiements)
+   * `chef_projet` (création et gestion de ses projets, dépenses, paiements clients et rapports)
+   * `collaborateur` (consultation générale en lecture seule)
+   * `client` (consultation en lecture seule de ses propres projets uniquement)
+
+2. **Suivi des Projets & Alerte Budgétaire** :
+   * Budget initial, statut (*en cours*, *en pause*, *terminé*), dates de début/fin, chef de projet responsable et client.
+   * 🚨 **Système d'alerte proactive** : Notification et mise en évidence visuelle (icône de cloche) dès qu'un projet atteint ou dépasse **80% de son budget alloué**.
+
+3. **Gestion Financière (Dépenses & Justificatifs)** :
+   * Saisie catégorisée des dépenses (Main d'œuvre, Matériel, Transport, Frais administratifs, Communication, etc.).
+   * Calcul automatique du Gain Brut et du Taux de Rentabilité (%).
+   * Téléversement et consultation des pièces justificatives (reçus PDF, images).
+
+4. **Suivi des Paiements Clients** :
+   * Enregistrement des paiements reçus par projet.
+   * Comparaison en temps réel des encaissements par rapport au budget total et aux dépenses engagées.
+
+5. **Invitation & Espace Client** :
+   * Envoi de liens d'inscription personnalisés et sécurisés (URL signées) pour les clients.
+   * Interface sur mesure permettant aux clients de suivre l'avancement de leurs projets en toute transparence.
+
+6. **Rapports Financiers & Statistiques** :
+   * **Tableau de bord dynamique** avec ApexCharts :
+     * Graphique comparatif : Budget alloué vs Dépenses réelles.
+     * Répartition des dépenses par catégorie (Donut).
+     * Évolution mensuelle des coûts.
+   * **Générateur de rapports** : Exportation de bilans mensuels au format **PDF** et **CSV** avec comparatif d'exercice (N vs N-1).
+
+7. **Journal d'Audit (Activity Log)** :
+   * Historisation automatique et traçabilité de toutes les actions sensibles (créations, éditions, suppressions) effectuées par les utilisateurs.
 
 ---
 
-## 🚀 Guide d'Installation
+## 🚀 Guide d'Installation & Configuration
 
 ### 1. Prérequis
-Assurez-vous d'avoir installé :
-*   **PHP** ≥ 8.2
-*   **Composer** (gestionnaire PHP)
-*   **Node.js** ≥ 18 & **npm**
+Vérifiez la présence des éléments suivants sur votre environnement :
+* **PHP** ≥ 8.2 (extensions SQLite, GD, XML, Mbstring activées)
+* **Composer** (gestionnaire de paquets PHP)
+* **Node.js** ≥ 18 & **npm**
 
 ### 2. Cloner et configurer le projet
 ```bash
@@ -57,6 +74,7 @@ composer install
 npm install
 
 # Copier le fichier d'environnement
+# Windows (CMD) : copy .env.example .env
 cp .env.example .env
 
 # Générer la clé d'application Laravel
@@ -66,45 +84,76 @@ php artisan key:generate
 ### 3. Configurer la base de données
 L'application utilise par défaut une base de données locale SQLite.
 ```bash
-# Créer le fichier de base de données SQLite vide
+# Créer le fichier SQLite vide (PowerShell / Linux)
 touch database/database.sqlite
+# Ou sous Windows PowerShell : New-Item database/database.sqlite -Force
 
-# Lancer les migrations de table et injecter les rôles/catégories
+# Exécuter les migrations et charger les données initiales (rôles, admin, catégories)
 php artisan migrate --seed
 ```
 
 ### 4. Configurer le stockage local
-Pour permettre l'accès public aux pièces jointes et rapports générés :
+Pour permettre le téléchargement et l'affichage des pièces jointes et rapports PDF :
 ```bash
 php artisan storage:link
 ```
 
 ### 5. Démarrer le serveur de développement
-Une commande unifiée est disponible pour lancer à la fois le serveur Laravel et le bundler de développement Vite :
+L'application dispose d'une commande `composer` personnalisée qui orchestre automatiquement l'ensemble des processus nécessaires en parallèle :
 ```bash
 composer run dev
 ```
-Accédez à l'application sur : [**http://localhost:8000**](http://localhost:8000)
+Cette commande démarre simultanément :
+* `php artisan serve` (Serveur web Laravel sur http://localhost:8000)
+* `php artisan queue:listen` (Traitement des tâches en arrière-plan)
+* `php artisan pail` (Suivi en direct des logs)
+* `npm run dev` (Serveur de développement Vite pour les assets CSS/JS)
 
 ---
 
-## 🔑 Identifiants de Connexion par Défaut (Seeders)
+## 🔑 Identifiants de Connexion par Défaut
 
-Lors du `db:seed`, un compte administrateur par défaut est généré :
+Au lancement des seeders (`php artisan db:seed`), le compte administrateur suivant est créé :
 
-*   **Email** : `ya-consulting@ges-pro.com`
-*   **Mot de passe** : `Admin@2024`
+* **Email** : `ya-consulting@ges-pro.com`
+* **Mot de passe** : `Admin@2024`
 
-### Création d'autres rôles pour test :
-Vous pouvez créer de nouveaux utilisateurs directement depuis l'interface d'administration (connecté en `admin`) et leur attribuer les rôles suivants :
-1.  **Chef de Projet** (limité à la gestion de ses propres projets et dépenses)
-2.  **Collaborateur** (consultation en lecture seule, pas d'écriture)
+### Gestion des utilisateurs & rôles :
+Connecté en tant qu'**Administrateur**, vous pouvez :
+1. Créer de nouveaux utilisateurs et leur assigner les rôles `admin`, `chef_projet` ou `collaborateur`.
+2. Générer des liens d'invitation sécurisés pour rattacher des utilisateurs aux profils `client`.
+
+---
+
+## 📂 Structure de l'Application
+
+```text
+ya-consulting-app/
+├── app/
+│   ├── Http/Controllers/     # Contrôleurs (Projets, Dépenses, Paiements, Clients, Rapports, Audit)
+│   ├── Models/                 # Modèles Eloquent (Project, Expense, Payment, Client, User, etc.)
+│   ├── Policies/               # Autorisations et contrôles d'accès par rôle
+│   └── Mail/                   # Classes de mail (Invitations clients, notifications)
+├── database/
+│   ├── migrations/             # Schémas de base de données
+│   └── seeders/                # Rôles, permissions, catégories et compte admin initial
+├── resources/
+│   ├── views/                  # Vues Blade (Dashboard, Projets, Dépenses, Rapports...)
+│   └── css/                    # Styles CSS personnalisés et Tailwind CSS
+├── routes/
+│   ├── web.php                 # Routes de l'application et règles d'accès
+│   └── auth.php                # Routes d'authentification Breeze
+└── tests/                      # Tests d'intégration et unitaires PHPUnit
+```
 
 ---
 
 ## 🧪 Tests Unitaires & Fonctionnels
 
-Pour lancer la suite de tests et s'assurer de la stabilité du projet :
+Pour s'assurer du bon fonctionnement des composants métier et des règles de sécurité :
 ```bash
 php artisan test
 ```
+
+---
+*Application développée pour **YA CONSULTING**.*

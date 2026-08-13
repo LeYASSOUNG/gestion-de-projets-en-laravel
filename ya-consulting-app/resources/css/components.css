@@ -1,5 +1,16 @@
+/**
+ * ==============================================================================
+ * MODULE DE STYLES : COMPOSANTS REUTILISABLES (COMPONENTS.CSS) â€” YA CONSULTING
+ * ==============================================================================
+ * DÃ©claration des styles de base, du reset global, des cartes (Cards),
+ * des boutons, des badges de statut, des ombres et des effets visuels.
+ */
+
 /* -- Reset ------------------------------------------------------- */
-*, *::before, *::after { box-sizing: border-box; }
+*, *::before, *::after { 
+  box-sizing: border-box; 
+  border-radius: 0 !important;
+}
 html { scroll-behavior: smooth; max-width: 100%; overflow-x: clip; }
 body {
   font-family: var(--font-body);
@@ -12,7 +23,7 @@ body {
   margin: 0;
   max-width: 100%;
   overflow-x: clip;
-  /* Effet Aurora Warm en arrière-plan */
+  /* Effet Aurora Warm en arriï¿½re-plan */
   background-image:
     radial-gradient(ellipse 70% 50% at 5%  0%,  rgba(212, 177, 84, 0.06) 0%, transparent 60%),
     radial-gradient(ellipse 50% 40% at 95% 90%, rgba(235, 208, 140, 0.04) 0%, transparent 60%),
@@ -88,7 +99,7 @@ input, select, textarea {
   padding: var(--space-lg) var(--space-md);
 }
 
-/* -- Legacy Sidebar (compatibilité) ------------------------------- */
+/* -- Legacy Sidebar (compatibilitï¿½) ------------------------------- */
 .sidebar-footer {
   padding: var(--space-lg);
   border-top: 1px solid rgba(255,255,255,.08);
@@ -99,8 +110,8 @@ input, select, textarea {
 /* -- Cards (Aurora Gold Premium) -------------------------------- */
 .card {
   background: #FFFFFF;
-  backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   border-radius: var(--radius-lg);
   border: 1px solid var(--color-border-light);
   box-shadow: var(--shadow-sm);
@@ -141,8 +152,8 @@ input, select, textarea {
 
 .stat-card {
   background: #FFFFFF;
-  backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   border-radius: var(--radius-lg);
   padding: var(--space-xl);
   border: 1px solid var(--color-border-light);
@@ -168,7 +179,7 @@ input, select, textarea {
   border-radius: var(--radius-lg) var(--radius-lg) 0 0;
 }
 
-/* Décoration angulaire premium */
+/* Dï¿½coration angulaire premium */
 .stat-card::after {
   content: '';
   position: absolute;

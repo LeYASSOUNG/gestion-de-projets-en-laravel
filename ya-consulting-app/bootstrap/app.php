@@ -35,7 +35,6 @@ return Application::configure(basePath: dirname(__DIR__))
 
         // Middlewares appliqués à TOUTES les routes du groupe "web"
         $middleware->web(append: [
-            \App\Http\Middleware\HandleInertiaRequests::class, // Bridge entre Laravel et Vue.js (Inertia)
             \App\Http\Middleware\SecurityHeaders::class,       // Ajoute les en-têtes de protection contre le piratage
         ]);
         

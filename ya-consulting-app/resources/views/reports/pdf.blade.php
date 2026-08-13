@@ -1,3 +1,13 @@
+{{-- 
+    ==============================================================================
+    MODELE DE RAPPORT FINANCIER PDF (DOMPDF) — YA CONSULTING
+    ==============================================================================
+    Génération du bilan financier mensuel au format PDF via la librairie DomPDF :
+    - En-tête officiel YA CONSULTING avec logo et dates d'arrêt des comptes.
+    - Synthèse financière globale (Budget engagé, Dépenses totales, Gain brut, Taux de rentabilité).
+    - Comparatif mensuel (N vs N-1).
+    - Tableau détaillé des projets actifs et des dépenses de la période.
+--}}
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -45,7 +55,7 @@
 
         /* Titre du rapport */
         .report-banner {
-            background-color: #0f172a;
+            background-color: #1e3a8a;
             color: #ffffff;
             padding: 20px;
             border-radius: 8px;

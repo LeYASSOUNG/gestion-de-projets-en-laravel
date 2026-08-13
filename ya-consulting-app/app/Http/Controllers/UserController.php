@@ -30,11 +30,10 @@ class UserController extends Controller
      * Affiche la liste paginée des utilisateurs avec leurs rôles.
      * Inclut une recherche par nom ou email.
      */
-    public function index(Request $request): Response
+    public function index(Request $request)
     {
         $this->authorize('manage', User::class);
 
-        // Chargement eager des rôles pour éviter les requêtes N+1
         $query = User::with('roles');
 
         if ($request->filled('search')) {
@@ -44,20 +43,11 @@ class UserController extends Controller
             });
         }
 
-        // Transformation des données pour le frontend : on n'expose que le nécessaire
-        $users = $query->paginate(15)->withQueryString()
-            ->through(fn ($u) => [
-                'id'         => $u->id,
-                'name'       => $u->name,
-                'email'      => $u->email,
-                'role'       => $u->roles->first()?->name, // Un seul rôle par utilisateur
-                'client_id'  => $u->client_id, // Pour l'édition
-                'created_at' => $u->created_at->format('d/m/Y'),
-            ]);
+        $users = $query->paginate(15)->withQueryString();
 
-        return Inertia::render('Users/Index', [
+        return view('users.index', [
             'users'   => $users,
-            'roles'   => Role::orderBy('name')->pluck('name'), // Liste des rôles disponibles
+            'roles'   => Role::whereIn('name', ['admin', 'chef_projet', 'collaborateur'])->pluck('name'),
             'clients' => \App\Models\Client::orderBy('name')->get(['id', 'name']),
             'filters' => $request->only(['search']),
         ]);
@@ -76,7 +66,7 @@ class UserController extends Controller
         $validated = $request->validate([
             'name'      => 'required|string|max:255',
             'email'     => 'required|string|email|max:255|unique:users,email',
-            'password'  => ['required', 'confirmed', 'min:8'],
+            'password'  => ['required', 'min:8'],
             'role'      => 'required|exists:roles,name',
         ]);
 

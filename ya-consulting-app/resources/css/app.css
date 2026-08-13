@@ -1,12 +1,27 @@
-/* ================================================================
-   YA CONSULTING — Design System v2
-   Point d'entrée CSS principal — importe les modules
-   ================================================================ */
+/**
+ * ==============================================================================
+ * DESIGN SYSTEM - YA CONSULTING PROJECT MANAGER
+ * ==============================================================================
+ * Point d'entrée principal des feuilles de style CSS.
+ * Compile Tailwind CSS ainsi que le système de design modulaire de l'application.
+ */
 
-@import './variables.css';
-@import './components.css';
-@import './layouts.css';
-@import './responsive.css';
+/* ─── Directives Tailwind CSS ─── */
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
 
-@import './forms.css';
-@import './utilities.css';
+/* ─── Modules CSS Personnalisés ─── */
+@import './variables.css';   /* Tokens de design : couleurs, typographie, ombres */
+@import './components.css';  /* Composants UI : Cards, Boutons, Badges, Tables */
+@import './layouts.css';     /* Structure de mise en page, Sidebar et Header */
+@import './responsive.css';  /* Media Queries & Adaptations Mobiles */
+@import './forms.css';       /* Formulaires, Champs de saisie & Selects */
+@import './utilities.css';   /* Utilities additionnelles & animations */
+
+/* ─── Global Sharp Corners Override (Suppression totale des angles arrondis) ─── */
+*, *::before, *::after,
+[class*="rounded"] {
+  border-radius: 0 !important;
+}
+

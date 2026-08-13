@@ -1,3 +1,11 @@
+/**
+ * ==============================================================================
+ * MODULE DE STYLES : MISE EN PAGE & STRUCTURE (LAYOUTS.CSS) — YA CONSULTING
+ * ==============================================================================
+ * Définit la structure du Layout principal : grille de navigation, barre latérale
+ * (Sidebar rétractable), en-tête horizontal (Header), zone de contenu et classes utilitaires.
+ */
+
 /* -- Utilities --------------------------------------------------- */
 .text-muted   { color: var(--color-text-muted) !important; }
 .text-light   { color: var(--color-text-light) !important; }

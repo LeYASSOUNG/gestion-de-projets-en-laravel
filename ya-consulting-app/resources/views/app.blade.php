@@ -1,3 +1,10 @@
+{{-- 
+    ==============================================================================
+    GABARIT DE RACINE INERTIA / BLADE — YA CONSULTING
+    ==============================================================================
+    Fichier de modèle HTML racine pour le chargement des scripts Vite, des méta-balises,
+    des polices Google Fonts et des tokens CSRF.
+--}}
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>

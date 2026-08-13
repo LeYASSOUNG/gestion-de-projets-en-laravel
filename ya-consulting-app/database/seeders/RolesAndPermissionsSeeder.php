@@ -8,14 +8,23 @@ use Spatie\Permission\Models\Permission;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 
+/**
+ * Seeder d'Initialisation de la Sécurité (Rôles, Permissions & Compte Admin).
+ *
+ * Crée les permissions granulaires, configure la grille de rôles Spatie
+ * ('admin', 'chef_projet', 'collaborateur') et génère le compte administrateur par défaut.
+ */
 class RolesAndPermissionsSeeder extends Seeder
 {
+    /**
+     * Exécute le seeder des rôles et permissions.
+     */
     public function run(): void
     {
-        // Reset cache
+        // Réinitialisation du cache Spatie Permission
         app()[\Spatie\Permission\PermissionRegistrar::class]->forgetCachedPermissions();
 
-        // ─── Permissions ─────────────────────────────────────────
+        // ─── 1. Déclaration des Permissions ──────────────────────
         $permissions = [
             // Projets
             'view projects',   'create projects', 'edit projects',   'delete projects',
@@ -33,13 +42,13 @@ class RolesAndPermissionsSeeder extends Seeder
             Permission::firstOrCreate(['name' => $perm]);
         }
 
-        // ─── Rôles ───────────────────────────────────────────────
+        // ─── 2. Attribution des Rôles ────────────────────────────
 
-        // Administrateur — accès total
+        // Administrateur — accès total à toutes les permissions
         $admin = Role::firstOrCreate(['name' => 'admin']);
         $admin->syncPermissions(Permission::all());
 
-        // Chef de projet
+        // Chef de projet — gestion de ses projets, dépenses, clients et rapports
         $chef = Role::firstOrCreate(['name' => 'chef_projet']);
         $chef->syncPermissions([
             'view projects', 'create projects', 'edit projects',
@@ -48,7 +57,7 @@ class RolesAndPermissionsSeeder extends Seeder
             'view reports', 'generate reports',
         ]);
 
-        // Collaborateur — lecture seule
+        // Collaborateur — accès en lecture seule
         $collab = Role::firstOrCreate(['name' => 'collaborateur']);
         $collab->syncPermissions([
             'view projects',
@@ -56,8 +65,7 @@ class RolesAndPermissionsSeeder extends Seeder
             'view clients',
         ]);
 
-
-
+        // ─── 3. Compte Administrateur Initial ─────────────────────
         $adminUser = User::updateOrCreate(
             ['email' => 'ya-consulting@ges-pro.com'],
             [
@@ -72,3 +80,4 @@ class RolesAndPermissionsSeeder extends Seeder
         $this->command->info('   Mot de passe : Admin@2024');
     }
 }
+

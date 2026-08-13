@@ -166,26 +166,29 @@ class Project extends Model
 
     /**
      * Calcule le gain brut du projet.
-     * Formule : Gain Brut = Budget Total - Total Dépenses
+     * Formule CDC : Gain Brut = Budget Contractuel - Total Dépenses
+     * (Source : Cahier de Charges §2.3 – "Afficher le gain brut (budget – dépenses)")
      *
      * @return float Gain brut (positif = bénéfice, négatif = déficit)
      */
     public function getGrossGainAttribute(): float
     {
-        return $this->total_paid - $this->total_expenses;
+        return (float) $this->budget - $this->total_expenses;
     }
 
     /**
      * Calcule le taux de rentabilité du projet en pourcentage.
-     * Formule : (Gain Brut / Budget) * 100
+     * Formule CDC : (Gain Brut / Budget) × 100
+     * (Source : Cahier de Charges §2.4 – "Taux de rentabilité moyen")
      * Retourne 0 si le budget est nul pour éviter une division par zéro.
      *
      * @return float Taux de rentabilité arrondi à 2 décimales
      */
     public function getProfitabilityRateAttribute(): float
     {
-        if ($this->total_paid == 0) return 0;
-        return round(($this->gross_gain / $this->total_paid) * 100, 2);
+        $budget = (float) $this->budget;
+        if ($budget == 0) return 0;
+        return round(($this->gross_gain / $budget) * 100, 2);
     }
 
     /**

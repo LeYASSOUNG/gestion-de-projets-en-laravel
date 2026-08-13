@@ -7,8 +7,6 @@ use App\Models\Expense;
 use App\Models\Client;
 use Spatie\Activitylog\Models\Activity;
 use Illuminate\Http\Request;
-use Inertia\Inertia;
-use Inertia\Response;
 use Illuminate\Support\Facades\Auth;
 
 class HistoryStatsController extends Controller
@@ -21,25 +19,22 @@ class HistoryStatsController extends Controller
      * les avertissements de l'analyseur statique (Intelephense).
      *
      * @param Request $request Contient les paramètres de filtrage optionnels depuis l'URL.
-     * @return Response La page Inertia 'HistoryStats/Index' avec les données injectées.
+     * @return \Illuminate\View\View La page d'historique et statistiques avec les données injectées.
      */
-    public function index(Request $request): Response
+    public function index(Request $request)
     {
         /** @var \App\Models\User $user */
         $user = Auth::user();
         $filters = $request->only(['client_id', 'year', 'status']);
 
-        // 1. Récupération des projets filtrés
         $projects = $this->getFilteredProjects($user, $filters);
         
-        // 2 & 3. Calcul des Statistiques Globales et Évolution des dépenses
         $stats = $this->calculateStatistics($projects);
         $stats['expenses_by_category'] = $this->getExpensesByCategory($user);
         
-        // 4. Journal d'activité
         $activities = $this->getRecentActivities($user);
 
-        return Inertia::render('HistoryStats/Index', [
+        return view('history-stats.index', [
             'projects' => $this->formatProjects($projects),
             'stats' => $stats,
             'activities' => $this->formatActivities($activities),

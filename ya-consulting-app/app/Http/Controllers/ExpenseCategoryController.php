@@ -10,12 +10,11 @@ use Inertia\Response;
 
 class ExpenseCategoryController extends Controller
 {
-    public function index(): Response
+    public function index()
     {
         /** @var \App\Models\User $user */
         $user = Auth::user();
 
-        // Require admin role
         if (!$user->hasRole('admin')) {
             abort(403, 'Accès non autorisé.');
         }
@@ -26,16 +25,8 @@ class ExpenseCategoryController extends Controller
             ->orderBy('name', 'asc')
             ->get();
 
-        return Inertia::render('Categories/Index', [
-            'categories' => $categories->map(fn($c) => [
-                'id'            => $c->id,
-                'name'          => $c->name,
-                'parent_type'   => $c->parent_type,
-                'parent_label'  => $c->parent_type_label,
-                'is_custom'     => $c->is_custom,
-                'color'         => $c->color,
-                'expenses_count'=> $c->expenses_count,
-            ]),
+        return view('categories.index', [
+            'categories'   => $categories,
             'parent_types' => ExpenseCategory::parentTypeLabels(),
         ]);
     }

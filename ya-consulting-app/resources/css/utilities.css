@@ -1,3 +1,11 @@
+/**
+ * ==============================================================================
+ * MODULE DE STYLES : CLASSES UTILITAIRES (UTILITIES.CSS) — YA CONSULTING
+ * ==============================================================================
+ * Classes d'habillage avancées : panneaux d'informations, sélecteurs de format
+ * de rapport (PDF/CSV), animations et micro-interactions UI.
+ */
+
 .info-panel-feature-title {
   font-weight: 700;
   color: var(--color-accent);
@@ -205,7 +213,7 @@
 .bg-sky-soft     { background-color: rgba(14,165,233,.1);  color: var(--color-sky); }
 
 .bg-gradient-primary { background: var(--gradient-primary); color: white; }
-.bg-gradient-accent  { background: var(--gradient-accent);  color: #0F1C33; }
+.bg-gradient-accent  { background: var(--gradient-accent);  color: #1E3A8A; }
 .bg-gradient-purple  { background: var(--gradient-purple);  color: white; }
 .bg-gradient-ocean   { background: var(--gradient-ocean);   color: white; }
 .bg-gradient-sunset  { background: var(--gradient-sunset);  color: white; }

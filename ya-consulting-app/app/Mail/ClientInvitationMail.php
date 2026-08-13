@@ -10,15 +10,26 @@ use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
 
+/**
+ * Mailable d'Invitation Client.
+ *
+ * Envoie un e-mail au client contenant son lien d'inscription signé et sécurisé.
+ */
 class ClientInvitationMail extends Mailable
 {
     use Queueable, SerializesModels;
 
+    /** Le client invité */
     public Client $client;
+
+    /** Le lien d'inscription sécurisé (URL signée) */
     public string $invitationLink;
 
     /**
-     * Create a new message instance.
+     * Initialise l'instance du mail avec le client et l'URL signée.
+     *
+     * @param Client $client
+     * @param string $invitationLink
      */
     public function __construct(Client $client, string $invitationLink)
     {
@@ -27,7 +38,7 @@ class ClientInvitationMail extends Mailable
     }
 
     /**
-     * Get the message envelope.
+     * Définit le sujet et l'enveloppe du message.
      */
     public function envelope(): Envelope
     {
@@ -37,7 +48,7 @@ class ClientInvitationMail extends Mailable
     }
 
     /**
-     * Get the message content definition.
+     * Définit la vue HTML associée à l'e-mail.
      */
     public function content(): Content
     {
@@ -47,7 +58,7 @@ class ClientInvitationMail extends Mailable
     }
 
     /**
-     * Get the attachments for the message.
+     * Pièces jointes éventuelles (aucune par défaut).
      *
      * @return array<int, \Illuminate\Mail\Mailables\Attachment>
      */
@@ -56,3 +67,4 @@ class ClientInvitationMail extends Mailable
         return [];
     }
 }
+

@@ -12,14 +12,15 @@ use Illuminate\Support\Facades\Route;
 
 // ─── Redirection racine ───────────────────────────────────────────
 // L'URL racine "/" redirige automatiquement vers le tableau de bord.
-// Si l'utilisateur n'est pas connecté, Inertia le redirige vers /login.
+// Si l'utilisateur n'est pas connecté, Laravel le redirige vers /login.
 Route::get('/', fn() => redirect()->route('dashboard'));
 
-// Charge les routes d'authentification générées par Laravel Breeze
-// (login, register, logout, forgot-password, reset-password...)
+// Charge les routes d'authentification (login, logout...)
 require __DIR__.'/auth.php';
 
-// Route publique avec signature pour l'inscription d'un client
+// ─── Routes Publiques Signées ──────────────────────────────────────
+// Liens d'invitation sécurisés pour la création d'espace client.
+// Le middleware 'signed' valide la signature cryptographique de l'URL.
 Route::get('/client-invite/{client}', [\App\Http\Controllers\Auth\ClientRegistrationController::class, 'create'])
     ->name('client.register')
     ->middleware('signed');
@@ -28,67 +29,65 @@ Route::post('/client-invite/{client}', [\App\Http\Controllers\Auth\ClientRegistr
     ->name('client.register.store')
     ->middleware('signed');
 
-// ─── Routes protégées (authentifié + email vérifié) ───────────────
-// Toutes les routes ci-dessous nécessitent d'être connecté ET d'avoir
-// vérifié son adresse email. Si non, redirection vers /login ou /verify-email.
+// ─── Routes Protégées (Authentifié + Email Vérifié) ───────────────
+// Nécessitent un compte actif. Contrôle d'accès fin géré par les Policies et Rôles.
 Route::middleware(['auth', 'verified'])->group(function () {
 
-    // Dashboard : page d'accueil principale avec KPIs et graphiques
+    // Dashboard : page d'accueil principale avec KPIs et graphiques ApexCharts
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    // Profil utilisateur : modifier ses informations personnelles
+    // Profil utilisateur : modification du nom, email et mot de passe
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
 
-    // Projets : CRUD complet (index, create, store, show, edit, update, destroy)
-    // L'accès à chaque action est contrôlé par ProjectPolicy.
+    // Projets : CRUD complet. L'accès aux actions est filtré par ProjectPolicy.
     Route::resource('projects', ProjectController::class);
 
-    // ─── Routes interdites aux clients ───────────────────────────
+    // ─── Espace Interne (Admin, Chef de Projet, Collaborateur) ────
     Route::middleware('role:admin|chef_projet|collaborateur')->group(function () {
-        // Dépenses : CRUD complet
+        // Dépenses : CRUD et téléchargement de justificatifs
         Route::resource('expenses', ExpenseController::class);
         Route::get('/projects/{project}/expenses/create', [ExpenseController::class, 'createForProject'])
             ->name('expenses.create-for-project');
         Route::get('/expenses/{expense}/receipt', [ExpenseController::class, 'downloadReceipt'])
             ->name('expenses.receipt');
 
-        // Paiements clients
+        // Encaissements / Paiements clients
         Route::get('/projects/{project}/payments/create', [PaymentController::class, 'createForProject'])
             ->name('payments.create-for-project');
         Route::post('/payments', [PaymentController::class, 'store'])->name('payments.store');
         Route::delete('/payments/{payment}', [PaymentController::class, 'destroy'])->name('payments.destroy');
 
-        // Clients : CRUD complet
+        // Fiches clients
         Route::resource('clients', ClientController::class);
 
-
-        // Historique et Statistiques
+        // Historique & Analyses Statistiques
         Route::get('/history-stats', [HistoryStatsController::class, 'index'])->name('history-stats.index');
     });
 
-    // ─── Rapports (admin + chef de projet uniquement) ─────────────
-    // Le middleware 'role:admin|chef_projet' bloque les collaborateurs.
+    // ─── Module de Rapports (Admin + Chef de projet) ─────────────
+    // Génération et téléchargement des bilans mensuels PDF (DomPDF) / CSV
     Route::middleware('role:admin|chef_projet')->group(function () {
         Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
         Route::post('/reports/generate', [ReportController::class, 'generate'])->name('reports.generate');
         Route::get('/reports/{report}/download', [ReportController::class, 'download'])->name('reports.download');
     });
 
-    // ─── Administration (admin uniquement) ────────────────────────
-    // Le middleware 'role:admin' bloque les chefs de projet et collaborateurs.
+    // ─── Espace Administration (Admin uniquement) ────────────────
+    // Gestion globale des accès, du paramétrage et de la sécurité
     Route::middleware('role:admin')->group(function () {
-        // Gestion des utilisateurs (liste, édition, suppression - sans create/show séparé)
+        // Gestion des comptes utilisateurs et attribution des rôles
         Route::resource('users', \App\Http\Controllers\UserController::class)
             ->except(['create', 'show']);
 
-        // Gestion des catégories de dépenses (sans formulaires séparés)
+        // Référentiel des catégories de dépenses
         Route::resource('categories', \App\Http\Controllers\ExpenseCategoryController::class)
             ->except(['create', 'edit', 'show']);
 
-        // Journal d'audit : historique de toutes les actions sensibles
+        // Journal d'audit : historique des activités sensibles
         Route::get('/activity-logs', [\App\Http\Controllers\ActivityLogController::class, 'index'])
             ->name('activity-logs.index');
     });
 });
+
 

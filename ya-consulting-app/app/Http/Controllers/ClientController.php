@@ -7,8 +7,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
-use Inertia\Inertia;
-use Inertia\Response;
 
 /**
  * Contrôleur de gestion des Clients.
@@ -25,13 +23,12 @@ class ClientController extends Controller
      * Affiche la liste paginée des clients avec recherche.
      * Accessible à tous les rôles (admin, chef_projet, collaborateur).
      */
-    public function index(Request $request): Response
+    public function index(Request $request)
     {
         $this->authorize('viewAny', Client::class);
 
         $query = Client::query();
 
-        // Recherche textuelle sur le nom, la société ou l'email de contact
         if ($request->filled('search')) {
             $query->where(function ($q) use ($request) {
                 $q->where('name', 'like', '%' . $request->search . '%')
@@ -42,18 +39,9 @@ class ClientController extends Controller
 
         $clients = $query->orderBy('name')
             ->paginate(15)
-            ->withQueryString() // Préserve les filtres dans les liens de pagination
-            ->through(fn ($client) => [
-                'id'              => $client->id,
-                'name'            => $client->name,
-                'contact_email'   => $client->contact_email,
-                'contact_phone'   => $client->contact_phone,
-                'company'         => $client->company,
-                'address'         => $client->address,
-                'notes'           => $client->notes,
-            ]);
+            ->withQueryString();
 
-        return Inertia::render('Clients/Index', [
+        return view('clients.index', [
             'clients' => $clients,
             'filters' => $request->only(['search']),
         ]);
