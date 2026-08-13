@@ -27,8 +27,9 @@
 
             <!-- Top Header & High-Visibility Logo -->
             <div class="relative z-10 flex items-center justify-between lg:block">
-                <a href="/" class="inline-flex items-center px-4 py-2.5 sm:px-6 sm:py-4 border hover:opacity-95
-                                   transition-all duration-200"
+                <a href="/"
+                   class="inline-flex items-center px-4 py-2.5 sm:px-6 sm:py-4 border hover:opacity-95
+                          transition-all duration-200"
                    style="background-color: #1e3a8a; border: 1.5px solid rgba(255, 255, 255, 0.4);
                           box-shadow: 0 14px 35px -5px rgba(0,0,0,0.45);">
                     <img src="/images/logo.svg" alt="YA CONSULTING GEST-PRO" class="h-10 sm:h-14 lg:h-16 w-auto">
@@ -46,7 +47,7 @@
                     <span class="hidden sm:inline-block text-xs font-extrabold text-white uppercase tracking-widest
                                  px-4 py-1.5 shadow-md"
                           style="background-color: rgba(23, 37, 84, 0.8); border: 1px solid rgba(255, 255, 255, 0.3);">
-                        Plateforme de Gestion & Rentabilité
+                        Plateforme de Gestion &amp; Rentabilité
                     </span>
                     <h1 class="text-xl sm:text-3xl lg:text-5xl font-extrabold text-white leading-tight
                                tracking-tight drop-shadow-md">
@@ -57,7 +58,8 @@
                         </span>.
                     </h1>
                     <p class="hidden sm:block text-xs sm:text-base leading-relaxed font-semibold text-blue-100">
-                        Maîtrisez vos coûts, optimisez votre marge brute et suivez la rentabilité globale de YA CONSULTING en temps réel.
+                        Maîtrisez vos coûts, optimisez votre marge brute et suivez la rentabilité globale
+                        de YA CONSULTING en temps réel.
                     </p>
                 </div>
 
@@ -71,12 +73,14 @@
                              style="background-color: #1e40af;">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-                                      d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                                      d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0
+                                         0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0
+                                         0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
                             </svg>
                         </div>
                         <div>
                             <h4 class="text-xs font-bold text-white">Rentabilité Instantanée</h4>
-                            <p class="text-[11px] mt-0.5 text-blue-200">Gain brut & Taux calculés</p>
+                            <p class="text-[11px] mt-0.5 text-blue-200">Gain brut &amp; Taux calculés</p>
                         </div>
                     </div>
 
@@ -88,12 +92,14 @@
                              style="background-color: #1e40af;">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-                                      d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                      d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11
+                                         0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1
+                                         M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                             </svg>
                         </div>
                         <div>
                             <h4 class="text-xs font-bold text-white">Gestion des Dépenses</h4>
-                            <p class="text-[11px] mt-0.5 text-blue-200">Catégorisation & justificatifs</p>
+                            <p class="text-[11px] mt-0.5 text-blue-200">Catégorisation &amp; justificatifs</p>
                         </div>
                     </div>
 
@@ -105,12 +111,13 @@
                              style="background-color: #1e40af;">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-                                      d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                      d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0
+                                         01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                             </svg>
                         </div>
                         <div>
                             <h4 class="text-xs font-bold text-white">Rapports Automatisés</h4>
-                            <p class="text-[11px] mt-0.5 text-blue-200">Exports PDF & CSV mensuels</p>
+                            <p class="text-[11px] mt-0.5 text-blue-200">Exports PDF &amp; CSV mensuels</p>
                         </div>
                     </div>
 
@@ -122,12 +129,14 @@
                              style="background-color: #1e40af;">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-                                      d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                                      d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0
+                                         01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622
+                                         5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
                             </svg>
                         </div>
                         <div>
-                            <h4 class="text-xs font-bold text-white">Sécurité & Traçabilité</h4>
-                            <p class="text-[11px] mt-0.5 text-blue-200">Chiffrement & Journal d'Audit</p>
+                            <h4 class="text-xs font-bold text-white">Sécurité &amp; Traçabilité</h4>
+                            <p class="text-[11px] mt-0.5 text-blue-200">Chiffrement &amp; Journal d'Audit</p>
                         </div>
                     </div>
                 </div>
@@ -177,27 +186,30 @@
 
                     <!-- Email Field -->
                     <div>
-                        <label for="email" class="block text-xs sm:text-sm font-extrabold text-slate-800
-                                                  uppercase tracking-wider mb-2">
+                        <label for="email"
+                               class="block text-xs sm:text-sm font-extrabold text-slate-800
+                                      uppercase tracking-wider mb-2">
                             Adresse email *
                         </label>
                         <div class="relative flex items-center w-full">
                             <div class="absolute left-4 top-1/2 -translate-y-1/2 text-sky-600 z-10 pointer-events-none">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                          d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                          d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0
+                                             00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
                                 </svg>
                             </div>
-                            <input id="email" 
-                                   type="email" 
-                                   name="email" 
-                                   value="{{ old('email') }}" 
-                                   required 
-                                   autofocus 
+                            <input id="email"
+                                   type="email"
+                                   name="email"
+                                   value="{{ old('email') }}"
+                                   required
+                                   autofocus
                                    placeholder="nom@ya-consulting.com"
                                    class="w-full text-xs sm:text-sm text-slate-900 font-bold placeholder-slate-400
                                           focus:outline-none focus:ring-2 focus:ring-sky-500 bg-white border
-                                          border-slate-300 pl-12 pr-4 py-3.5 shadow-xs @error('email') border-rose-500 @enderror">
+                                          border-slate-300 pl-12 pr-4 py-3.5 shadow-xs
+                                          @error('email') border-rose-500 @enderror">
                         </div>
                         @error('email')
                             <p class="mt-1.5 text-xs text-rose-600 font-semibold flex items-center space-x-1">
@@ -209,8 +221,9 @@
                     <!-- Password Field with Toggle Eye -->
                     <div x-data="{ show: false }">
                         <div class="flex items-center justify-between mb-2">
-                            <label for="password" class="block text-xs sm:text-sm font-extrabold text-slate-800
-                                                      uppercase tracking-wider">
+                            <label for="password"
+                                   class="block text-xs sm:text-sm font-extrabold text-slate-800
+                                          uppercase tracking-wider">
                                 Mot de passe *
                             </label>
                             @if (Route::has('password.request'))
@@ -225,30 +238,38 @@
                             <div class="absolute left-4 top-1/2 -translate-y-1/2 text-sky-600 z-10 pointer-events-none">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                          d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                                          d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6
+                                             a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
                                 </svg>
                             </div>
-                            <input id="password" 
-                                   :type="show ? 'text' : 'password'" 
-                                   name="password" 
-                                   required 
+                            <input id="password"
+                                   :type="show ? 'text' : 'password'"
+                                   name="password"
+                                   required
                                    placeholder="••••••••••••"
                                    class="w-full text-xs sm:text-sm text-slate-900 font-bold placeholder-slate-400
                                           focus:outline-none focus:ring-2 focus:ring-sky-500 bg-white border
-                                          border-slate-300 pl-12 pr-12 py-3.5 shadow-xs @error('password') border-rose-500 @enderror">
+                                          border-slate-300 pl-12 pr-12 py-3.5 shadow-xs
+                                          @error('password') border-rose-500 @enderror">
                             <button type="button" @click="show = !show"
-                                    class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-sky-600
-                                           focus:outline-none transition-colors z-10">
-                                <svg x-show="!show" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400
+                                           hover:text-sky-600 focus:outline-none transition-colors z-10">
+                                <svg x-show="!show" class="w-5 h-5" fill="none" stroke="currentColor"
+                                     viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                           d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                          d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                          d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542
+                                             7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
                                 </svg>
-                                <svg x-show="show" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                <svg x-show="show" class="w-5 h-5" fill="none" stroke="currentColor"
+                                     viewBox="0 0 24 24"
                                      style="display: none;">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                          d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858-5.908a10.025 10.025 0 014.122-.975c4.478 0 8.268 2.943 9.542 7a10.025 10.025 0 01-4.122 5.922m-1.74-1.74a3 3 0 11-4.243-4.243m4.242 4.242L3 3l18 18"/>
+                                          d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7
+                                             a9.97 9.97 0 011.563-3.029m5.858-5.908a10.025 10.025 0 014.122-.975
+                                             c4.478 0 8.268 2.943 9.542 7a10.025 10.025 0 01-4.122 5.922
+                                             m-1.74-1.74a3 3 0 11-4.243-4.243m4.242 4.242L3 3l18 18"/>
                                 </svg>
                             </button>
                         </div>
@@ -274,10 +295,12 @@
                     <div class="pt-2 pb-1">
                         <button type="submit"
                                 class="w-full py-4 px-8 text-white font-extrabold text-xs sm:text-sm shadow-md
-                                       hover:bg-[#1e40af] transition-all flex items-center justify-center space-x-3 group"
+                                       hover:bg-[#1e40af] transition-all flex items-center justify-center
+                                       space-x-3 group"
                                 style="background-color: #1e3a8a;">
                             <span>Se connecter à mon espace</span>
-                            <svg class="w-5 h-5 flex-shrink-0 group-hover:translate-x-1 transition-transform text-amber-400"
+                            <svg class="w-5 h-5 flex-shrink-0 group-hover:translate-x-1 transition-transform
+                                        text-amber-400"
                                  fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
                                       d="M14 5l7 7m0 0l-7 7m7-7H3"/>

@@ -29,7 +29,8 @@ return new class extends Migration
         );
 
         $this->createBaseTables($tableNames, $teams, $columnNames);
-        $this->createModelHasTables($tableNames, $columnNames, $pivotRole, $pivotPermission, $teams);
+        $this->createModelHasPermissionsTable($tableNames, $columnNames, $pivotPermission, $teams);
+        $this->createModelHasRolesTable($tableNames, $columnNames, $pivotRole, $teams);
         $this->createRoleHasPermissionsTable($tableNames, $pivotRole, $pivotPermission);
 
         app('cache')
@@ -64,8 +65,8 @@ return new class extends Migration
         });
     }
 
-    private function createModelHasTables(
-        array $tableNames, array $columnNames, string $pivotRole, string $pivotPermission, $teams
+    private function createModelHasPermissionsTable(
+        array $tableNames, array $columnNames, string $pivotPermission, $teams
     ): void {
         Schema::create(
             $tableNames['model_has_permissions'],
@@ -84,9 +85,17 @@ return new class extends Migration
 
                 if ($teams) {
                     $table->unsignedBigInteger($columnNames['team_foreign_key']);
-                    $table->index($columnNames['team_foreign_key'], 'model_has_permissions_team_foreign_key_index');
+                    $table->index(
+                        $columnNames['team_foreign_key'],
+                        'model_has_permissions_team_foreign_key_index'
+                    );
                     $table->primary(
-                        [$columnNames['team_foreign_key'], $pivotPermission, $columnNames['model_morph_key'], 'model_type'],
+                        [
+                            $columnNames['team_foreign_key'],
+                            $pivotPermission,
+                            $columnNames['model_morph_key'],
+                            'model_type',
+                        ],
                         'model_has_permissions_permission_model_type_primary'
                     );
                 } else {
@@ -97,7 +106,11 @@ return new class extends Migration
                 }
             }
         );
+    }
 
+    private function createModelHasRolesTable(
+        array $tableNames, array $columnNames, string $pivotRole, $teams
+    ): void {
         Schema::create(
             $tableNames['model_has_roles'],
             static function (Blueprint $table) use ($tableNames, $columnNames, $pivotRole, $teams) {
@@ -115,9 +128,17 @@ return new class extends Migration
 
                 if ($teams) {
                     $table->unsignedBigInteger($columnNames['team_foreign_key']);
-                    $table->index($columnNames['team_foreign_key'], 'model_has_roles_team_foreign_key_index');
+                    $table->index(
+                        $columnNames['team_foreign_key'],
+                        'model_has_roles_team_foreign_key_index'
+                    );
                     $table->primary(
-                        [$columnNames['team_foreign_key'], $pivotRole, $columnNames['model_morph_key'], 'model_type'],
+                        [
+                            $columnNames['team_foreign_key'],
+                            $pivotRole,
+                            $columnNames['model_morph_key'],
+                            'model_type',
+                        ],
                         'model_has_roles_role_model_type_primary'
                     );
                 } else {
