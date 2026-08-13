@@ -22,11 +22,11 @@
                 <div class="flex items-center space-x-3">
                     <h2 class="text-xl font-extrabold text-slate-900">{{ $project->name }}</h2>
                     @if($project->status === 'en_cours')
-                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">En cours</span>
+                        <span class="inline-flex items-center px-3 py-1 text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap" style="border-radius: 0 !important;">En cours</span>
                     @elseif($project->status === 'en_pause')
-                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">En pause</span>
+                        <span class="inline-flex items-center px-3 py-1 text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200 whitespace-nowrap" style="border-radius: 0 !important;">En pause</span>
                     @else
-                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">Terminé</span>
+                        <span class="inline-flex items-center px-3 py-1 text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 whitespace-nowrap" style="border-radius: 0 !important;">Terminé</span>
                     @endif
                 </div>
                 <p class="text-xs text-slate-500 mt-1">
