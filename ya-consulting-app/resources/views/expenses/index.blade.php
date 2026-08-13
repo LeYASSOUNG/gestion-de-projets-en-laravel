@@ -74,7 +74,8 @@
                                     </a>
                                 </td>
                                 <td class="px-6 py-4">
-                                    <span class="px-2.5 py-1 rounded-md text-[10px] font-bold text-white shadow-xs" style="background-color: <?php echo e($exp->category->color ?? '#6B7280'); ?>;">
+                                    <span class="inline-flex items-center px-2.5 py-1 text-[11px] font-bold text-white whitespace-nowrap shadow-2xs"
+                                          style="background-color: <?php echo e($exp->category->color ?? '#6B7280'); ?>; border-radius: 0 !important;">
                                         {{ $exp->category->name ?? 'Non classé' }}
                                     </span>
                                 </td>
