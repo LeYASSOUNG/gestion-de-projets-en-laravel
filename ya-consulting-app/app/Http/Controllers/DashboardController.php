@@ -74,7 +74,9 @@ class DashboardController extends Controller
             'top_profitable'        => $this->mapProjects($sortedProjects->take(5)),
             'top_least_profitable'  => $this->mapProjects($sortedProjects->reverse()->take(5)->values()),
             'recent_projects'       => $this->mapRecentProjects($projects->sortByDesc('created_at')->take(5)->values()),
-            'projects_budget_chart' => $this->mapBudgetChart($projects->where('status', 'en_cours')->sortByDesc('budget')->take(10)->values()),
+            'projects_budget_chart' => $this->mapBudgetChart(
+                $projects->where('status', 'en_cours')->sortByDesc('budget')->take(10)->values()
+            ),
             'expenses_by_category'  => $this->getCategoryBreakdown($allExpenses),
             'monthly_trend'         => $this->getMonthlyTrend($allExpenses),
         ]);
@@ -173,10 +175,18 @@ class DashboardController extends Controller
                 return [
                     'year'        => (int) $year,
                     'month'       => (int) $month,
-                    'main_oeuvre' => (float) $group->filter(fn (Expense $e) => $e->category?->parent_type === 'main_oeuvre')->sum('amount'),
-                    'materiel'    => (float) $group->filter(fn (Expense $e) => $e->category?->parent_type === 'materiel')->sum('amount'),
-                    'transport'   => (float) $group->filter(fn (Expense $e) => $e->category?->parent_type === 'transport')->sum('amount'),
-                    'autres'      => (float) $group->filter(fn (Expense $e) => in_array($e->category?->parent_type, ['autres', null]))->sum('amount'),
+                    'main_oeuvre' => (float) $group->filter(
+                        fn (Expense $e) => $e->category?->parent_type === 'main_oeuvre'
+                    )->sum('amount'),
+                    'materiel'    => (float) $group->filter(
+                        fn (Expense $e) => $e->category?->parent_type === 'materiel'
+                    )->sum('amount'),
+                    'transport'   => (float) $group->filter(
+                        fn (Expense $e) => $e->category?->parent_type === 'transport'
+                    )->sum('amount'),
+                    'autres'      => (float) $group->filter(
+                        fn (Expense $e) => in_array($e->category?->parent_type, ['autres', null], true)
+                    )->sum('amount'),
                     'total'       => (float) $group->sum('amount'),
                 ];
             })

@@ -36,18 +36,7 @@ class ProjectController extends Controller
                 $q->where('client_id', Auth::user()->client_id)
             );
 
-        if ($request->filled('status')) {
-            $query->where('status', $request->status);
-        }
-        if ($request->filled('client_id')) {
-            $query->where('client_id', $request->client_id);
-        }
-        if ($request->filled('year')) {
-            $query->whereYear('start_date', $request->year);
-        }
-        if ($request->filled('search')) {
-            $query->where('name', 'like', '%' . $request->search . '%');
-        }
+        $this->applyProjectFilters($query, $request);
 
         $projects = $query->latest()->paginate(15)->withQueryString();
 
@@ -64,6 +53,22 @@ class ProjectController extends Controller
                 'edit'   => $user && $user->hasAnyRole(['admin', 'chef_projet']),
             ],
         ]);
+    }
+
+    private function applyProjectFilters($query, Request $request): void
+    {
+        if ($request->filled('status')) {
+            $query->where('status', $request->status);
+        }
+        if ($request->filled('client_id')) {
+            $query->where('client_id', $request->client_id);
+        }
+        if ($request->filled('year')) {
+            $query->whereYear('start_date', $request->year);
+        }
+        if ($request->filled('search')) {
+            $query->where('name', 'like', '%' . $request->search . '%');
+        }
     }
 
     public function create()
@@ -153,14 +158,16 @@ class ProjectController extends Controller
 
         // Contrainte de modification si dépenses existantes
         if ($project->hasPendingExpenses()) {
+            $startDateReq = \Illuminate\Support\Carbon::parse($request->start_date)->toDateString();
+            $startDateProj = \Illuminate\Support\Carbon::parse($project->start_date)->toDateString();
+
             if (
-                $request->client_id != $project->client_id ||
-                \Illuminate\Support\Carbon::parse($request->start_date)->toDateString()
-                    != \Illuminate\Support\Carbon::parse($project->start_date)->toDateString() ||
-                (float)$request->budget_labor != (float)$project->budget_labor ||
-                (float)$request->budget_material != (float)$project->budget_material ||
-                (float)$request->budget_transport != (float)$project->budget_transport ||
-                (float)$request->budget_other != (float)$project->budget_other
+                (int) $request->client_id !== (int) $project->client_id ||
+                $startDateReq !== $startDateProj ||
+                (float) $request->budget_labor !== (float) $project->budget_labor ||
+                (float) $request->budget_material !== (float) $project->budget_material ||
+                (float) $request->budget_transport !== (float) $project->budget_transport ||
+                (float) $request->budget_other !== (float) $project->budget_other
             ) {
                 return back()->withErrors([
                     'budget' => 'Impossible de modifier le budget, le client ou la date de début'

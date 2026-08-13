@@ -107,11 +107,12 @@ class ReportController extends Controller
         // ── Suppression d'un rapport existant pour ce mois/type ───
         $this->deleteExistingReport($month, $year, $fileType);
 
+        $periodMeta = compact('month', 'year', 'monthName', 'prevMonthName');
+
         // ── Génération du fichier ─────────────────────────────
         if ($fileType === 'pdf') {
             $filePath = $this->generatePdfFile(
-                $month, $year, $monthName, $prevMonthName,
-                $prevData, $monthData, $now
+                $periodMeta, $prevData, $monthData, $now
             );
         } else {
             $filePath = $this->generateCsvFile(
@@ -263,12 +264,12 @@ class ReportController extends Controller
 
     /** @param array $prevData @param array $monthData */
     private function generatePdfFile(
-        int $month, int $year,
-        string $monthName, string $prevMonthName,
-        array $prevData, array $monthData, Carbon $now
+        array $periodMeta, array $prevData, array $monthData, Carbon $now
     ): string {
-        $pdf      = Pdf::loadView('reports.pdf', [
-            'monthName'                => $monthName,
+        $month = $periodMeta['month'];
+        $year = $periodMeta['year'];
+        $pdf = Pdf::loadView('reports.pdf', [
+            'monthName'                => $periodMeta['monthName'],
             'year'                     => $year,
             'total_budget'             => $monthData['totalBudget'],
             'total_paid'               => $monthData['totalPaid'],
@@ -279,7 +280,7 @@ class ReportController extends Controller
             'expenses_by_category'     => $monthData['expensesByCategory'],
             'generated_by'             => Auth::user()?->name ?? 'Système',
             'generated_at'             => $now,
-            'prevMonthName'            => $prevMonthName,
+            'prevMonthName'            => $periodMeta['prevMonthName'],
             'prevYear'                 => $prevData['year'],
             'prev_total_paid'          => $prevData['totalPaid'],
             'prev_total_expenses'      => $prevData['totalExpenses'],
@@ -303,12 +304,25 @@ class ReportController extends Controller
         $handle   = fopen('php://temp', 'r+');
         // Ajout du BOM UTF-8 pour Excel
         fprintf($handle, chr(0xEF) . chr(0xBB) . chr(0xBF));
-
         $delimiter = ';';
 
         fputcsv($handle, ["RAPPORT D'ACTIVITÉ & RENTABILITÉ - {$monthName} {$year}"], $delimiter);
         fputcsv($handle, [], $delimiter);
-        
+
+        $this->writeCsvSummarySection($handle, $delimiter, $monthData);
+        $this->writeCsvComparisonSection($handle, $delimiter, $monthName, $year, $prevMonthName, $prevData, $monthData);
+        $this->writeCsvProjectsSection($handle, $delimiter, $monthData);
+
+        rewind($handle);
+        $csvContent = stream_get_contents($handle);
+        fclose($handle);
+
+        Storage::disk('public')->put($fileName, $csvContent);
+        return $fileName;
+    }
+
+    private function writeCsvSummarySection($handle, string $delimiter, array $monthData): void
+    {
         fputcsv($handle, ['1. RÉSUMÉ DES INDICATEURS DE PERFORMANCE'], $delimiter);
         fputcsv($handle, ['Indicateur', 'Valeur (FCFA)'], $delimiter);
         fputcsv($handle, ['Budget Total des projets actifs', $monthData['totalBudget']], $delimiter);
@@ -317,7 +331,11 @@ class ReportController extends Controller
         fputcsv($handle, ['Bénéfice Net Global',            $monthData['netProfit']], $delimiter);
         fputcsv($handle, ['Taux de Rentabilité',            $monthData['profitabilityRate'] . '%'], $delimiter);
         fputcsv($handle, [], $delimiter);
-        
+    }
+
+    private function writeCsvComparisonSection(
+        $handle, string $delimiter, string $monthName, int $year, string $prevMonthName, array $prevData, array $monthData
+    ): void {
         fputcsv($handle, ['2. COMPARAISON MOIS N vs N-1'], $delimiter);
         fputcsv($handle, [
             'Indicateur',
@@ -337,7 +355,7 @@ class ReportController extends Controller
             $expDiff . ' (' . ($expPct >= 0 ? '+' : '') . $expPct . '%)'], $delimiter);
 
         $profDiff = $monthData['netProfit'] - $prevData['netProfit'];
-        $profPct  = $prevData['netProfit'] != 0 ? round(($profDiff / abs($prevData['netProfit'])) * 100, 2) : 0;
+        $profPct  = $prevData['netProfit'] !== 0 ? round(($profDiff / abs($prevData['netProfit'])) * 100, 2) : 0;
         fputcsv($handle, ['Bénéfice Net', $monthData['netProfit'], $prevData['netProfit'],
             $profDiff . ' (' . ($profPct >= 0 ? '+' : '') . $profPct . '%)'], $delimiter);
 
@@ -346,11 +364,11 @@ class ReportController extends Controller
             'Taux de Rentabilité',
             $monthData['profitabilityRate'] . '%',
             $prevData['profitabilityRate'] . '%',
-            ($rateDiff >= 0 ? '+' : '') . $rateDiff . '%',
-        ], $delimiter);
-            
         fputcsv($handle, [], $delimiter);
+    }
 
+    private function writeCsvProjectsSection($handle, string $delimiter, array $monthData): void
+    {
         fputcsv($handle, ['3. DÉTAIL DES PROJETS ACTIFS'], $delimiter);
         fputcsv($handle, [
             'Nom du projet', 'Client', 'Budget Fixé',
@@ -361,18 +379,12 @@ class ReportController extends Controller
                 $proj->total_expenses, $proj->gross_gain, $proj->profitability_rate . '%'], $delimiter);
         }
         fputcsv($handle, [], $delimiter);
-        
+
         fputcsv($handle, ['4. DÉPENSES PAR CATÉGORIE DE DÉPENSE'], $delimiter);
         fputcsv($handle, ['Catégorie', 'Type de budget', 'Nombre de saisies', 'Montant total (FCFA)'], $delimiter);
         foreach ($monthData['expensesByCategory'] as $cat) {
             fputcsv($handle, [$cat['name'], $cat['type'], $cat['count'], $cat['total']], $delimiter);
         }
-
-        rewind($handle);
-        $content = stream_get_contents($handle);
-        fclose($handle);
-        Storage::disk('public')->put($fileName, $content);
-        return $fileName;
     }
 
     /** Supprime un rapport existant (fichier + BDD) pour éviter les doublons. */

@@ -187,7 +187,9 @@ class Project extends Model
     public function getProfitabilityRateAttribute(): float
     {
         $budget = (float) $this->budget;
-        if ($budget == 0) return 0;
+        if ($budget === 0.0) {
+            return 0.0;
+        }
         return round(($this->gross_gain / $budget) * 100, 2);
     }
 
@@ -260,22 +262,10 @@ class Project extends Model
     // ─── Scopes ─────────────────────────────────────────────────
     // Les scopes permettent de filtrer les requêtes de façon réutilisable.
 
-    /** Filtre les projets avec le statut "En cours". */
-    public function scopeEnCours($query)
+    /** Filtre les projets selon un statut donné (en_cours, termine, en_pause). */
+    public function scopeByStatus($query, string $status)
     {
-        return $query->where('status', 'en_cours');
-    }
-
-    /** Filtre les projets avec le statut "Terminé". */
-    public function scopeTermine($query)
-    {
-        return $query->where('status', 'termine');
-    }
-
-    /** Filtre les projets avec le statut "En pause". */
-    public function scopeEnPause($query)
-    {
-        return $query->where('status', 'en_pause');
+        return $query->where('status', $status);
     }
 
     /** Filtre les projets appartenant à un client spécifique. */

@@ -48,61 +48,20 @@ class ExpenseController extends Controller
         $this->authorize('viewAny', Expense::class);
 
         $query = Expense::with(['project', 'category', 'creator']);
-
         /** @var \App\Models\User $user */
         $user = Auth::user();
 
-        if ($user && $user->hasRole('chef_projet')) {
-            $query->whereHas('project', function ($q) {
-                $q->where(self::COL_CREATED_BY, Auth::id());
-            });
-        } elseif ($user && $user->hasRole('client')) {
-            $query->whereHas('project', function ($q) use ($user) {
-                $q->where('client_id', $user->client_id);
-            });
-        }
-
-        if ($request->filled('project_id')) {
-            $query->where(self::COL_PROJECT_ID, $request->project_id);
-        }
-        if ($request->filled('category_id')) {
-            $query->where(self::COL_CATEGORY_ID, $request->category_id);
-        }
-        if ($request->filled('date_from')) {
-            $query->whereDate('date', '>=', $request->date_from);
-        }
-        if ($request->filled('date_to')) {
-            $query->whereDate('date', '<=', $request->date_to);
-        }
+        $this->applyExpenseRoleFilters($query, $user);
+        $this->applyExpenseDateAndCategoryFilters($query, $request);
 
         $search = $request->search;
-        $isNumericSearch = $request->filled('search') && is_numeric($search);
-
-        if ($isNumericSearch) {
-            $allExpenses = $query->latest('date')->get();
-            $filteredExpenses = $allExpenses->filter(function ($expense) use ($search) {
-                return str_contains(strtolower($expense->description ?? ''), strtolower($search))
-                    || str_contains((string) $expense->amount, $search);
-            });
-
-            $currentPage = \Illuminate\Pagination\LengthAwarePaginator::resolveCurrentPage();
-            $perPage = 15;
-            $currentItems = $filteredExpenses->slice(($currentPage - 1) * $perPage, $perPage)->values();
-            $expenses = new \Illuminate\Pagination\LengthAwarePaginator(
-                $currentItems,
-                $filteredExpenses->count(),
-                $perPage,
-                $currentPage,
-                ['path' => \Illuminate\Pagination\LengthAwarePaginator::resolveCurrentPath()]
-            );
-            $expenses->appends($request->all());
+        if ($request->filled('search') && is_numeric($search)) {
+            $expenses = $this->paginateNumericExpenses($query, $request, (string) $search);
         } else {
             if ($request->filled('search')) {
                 $query->where(self::COL_DESCRIPTION, 'like', '%' . $search . '%');
             }
-            $expenses = $query->latest('date')
-                ->paginate(15)
-                ->withQueryString();
+            $expenses = $query->latest('date')->paginate(15)->withQueryString();
         }
 
         $projectsQuery = Project::query();
@@ -119,6 +78,56 @@ class ExpenseController extends Controller
             'categories' => ExpenseCategory::orderBy(self::COL_NAME)->get(['id', self::COL_NAME, 'color']),
             'filters'    => $request->only(['project_id', 'category_id', 'date_from', 'date_to', 'search']),
         ]);
+    }
+
+    private function applyExpenseRoleFilters($query, $user): void
+    {
+        if ($user && $user->hasRole('chef_projet')) {
+            $query->whereHas('project', function ($q) {
+                $q->where(self::COL_CREATED_BY, Auth::id());
+            });
+        } elseif ($user && $user->hasRole('client')) {
+            $query->whereHas('project', function ($q) use ($user) {
+                $q->where('client_id', $user->client_id);
+            });
+        }
+    }
+
+    private function applyExpenseDateAndCategoryFilters($query, Request $request): void
+    {
+        if ($request->filled('project_id')) {
+            $query->where(self::COL_PROJECT_ID, $request->project_id);
+        }
+        if ($request->filled('category_id')) {
+            $query->where(self::COL_CATEGORY_ID, $request->category_id);
+        }
+        if ($request->filled('date_from')) {
+            $query->whereDate('date', '>=', $request->date_from);
+        }
+        if ($request->filled('date_to')) {
+            $query->whereDate('date', '<=', $request->date_to);
+        }
+    }
+
+    private function paginateNumericExpenses($query, Request $request, string $search)
+    {
+        $allExpenses = $query->latest('date')->get();
+        $filteredExpenses = $allExpenses->filter(function ($expense) use ($search) {
+            return str_contains(strtolower($expense->description ?? ''), strtolower($search))
+                || str_contains((string) $expense->amount, $search);
+        });
+
+        $currentPage = \Illuminate\Pagination\LengthAwarePaginator::resolveCurrentPage();
+        $perPage = 15;
+        $currentItems = $filteredExpenses->slice(($currentPage - 1) * $perPage, $perPage)->values();
+        $expenses = new \Illuminate\Pagination\LengthAwarePaginator(
+            $currentItems,
+            $filteredExpenses->count(),
+            $perPage,
+            $currentPage,
+            ['path' => \Illuminate\Pagination\LengthAwarePaginator::resolveCurrentPath()]
+        );
+        return $expenses->appends($request->all());
     }
 
     public function create()

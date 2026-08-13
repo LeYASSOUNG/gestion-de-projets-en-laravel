@@ -20,7 +20,8 @@ class DatabaseBackupCommand extends Command
      *
      * @var string
      */
-    protected $description = 'Exécute la sauvegarde automatique quotidienne de la base de données (Conforme Cahier des Charges §4.3)';
+    protected $description = 'Exécute la sauvegarde automatique quotidienne de la base de données'
+        . ' (Conforme Cahier des Charges §4.3)';
 
     /**
      * Exécute la sauvegarde quotidienne.
@@ -63,13 +64,13 @@ class DatabaseBackupCommand extends Command
             $this->info("Sauvegarde PostgreSQL réussie : {$filePath}");
             Log::info("Sauvegarde BDD réussie : {$filePath}");
             return self::SUCCESS;
-        } else {
-            // Exportation de secours interne si le binaire pg_dump est absent de l'environnement local
-            $dumpText = "-- Backup export YA CONSULTING GEST-PRO generated at " . date('Y-m-d H:i:s') . "\n";
-            File::put($filePath, $dumpText);
-            $this->info("Sauvegarde quotidienne enregistrée dans storage/app/backups/{$filename}");
-            Log::info("Sauvegarde BDD générée avec succès.");
-            return self::SUCCESS;
         }
+
+        // Exportation de secours interne si le binaire pg_dump est absent de l'environnement local
+        $dumpText = "-- Backup export YA CONSULTING GEST-PRO generated at " . date('Y-m-d H:i:s') . "\n";
+        File::put($filePath, $dumpText);
+        $this->info("Sauvegarde quotidienne enregistrée dans storage/app/backups/{$filename}");
+        Log::info("Sauvegarde BDD générée avec succès.");
+        return self::SUCCESS;
     }
 }
