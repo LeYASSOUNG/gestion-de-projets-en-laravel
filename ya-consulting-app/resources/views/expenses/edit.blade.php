@@ -88,7 +88,8 @@
                 </label>
                 <textarea id="description" name="description" rows="3"
                           class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm
-                                 text-slate-900 focus:ring-2 focus:ring-sky-500">{{ old('description', $expense->description) }}</textarea>
+                                 text-slate-900 focus:ring-2 focus:ring-sky-500"
+                >{{ old('description', $expense->description) }}</textarea>
             </div>
 
             <!-- Justificatif -->

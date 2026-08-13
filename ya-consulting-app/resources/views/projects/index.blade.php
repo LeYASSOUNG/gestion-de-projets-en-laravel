@@ -152,7 +152,8 @@
                                 </td>
                                 <td class="px-6 py-4 text-right font-extrabold
                                            {{ $p->gross_gain >= 0 ? 'text-amber-800' : 'text-rose-700' }}">
-                                    {{ $p->gross_gain >= 0 ? '+' : '' }}{{ number_format($p->gross_gain, 0, ',', ' ') }} FCFA
+                                    {{ $p->gross_gain >= 0 ? '+' : '' }}
+                                    {{ number_format($p->gross_gain, 0, ',', ' ') }} FCFA
                                 </td>
                                 <td class="px-6 py-4 text-right">
                                     <span class="inline-flex items-center px-2.5 py-1 text-[10px] font-bold

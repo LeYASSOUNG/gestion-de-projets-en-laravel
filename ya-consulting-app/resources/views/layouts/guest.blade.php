@@ -24,12 +24,16 @@
     <!-- Vite Assets -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 <body class="h-full font-sans antialiased text-slate-900 selection:bg-sky-500 selection:text-white">
-    @if(($fullWidth ?? false) || ($isFullWidth ?? false) || ($full_width ?? false) || (isset($attributes) && ($attributes->get('fullWidth') || $attributes->get('full-width'))))
+    @if(($fullWidth ?? false) || ($isFullWidth ?? false) || ($full_width ?? false) || 
+        (isset($attributes) && ($attributes->get('fullWidth') || $attributes->get('full-width'))))
         {{ $slot }}
     @else
-        <div class="min-h-screen flex flex-col justify-center items-center py-12 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-slate-900 via-[#1e3a8a] to-slate-950 relative overflow-hidden">
-            <div class="absolute -top-40 -left-40 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl pointer-events-none"></div>
-            <div class="absolute -bottom-40 -right-40 w-96 h-96 bg-sky-600/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="min-h-screen flex flex-col justify-center items-center py-12 px-4 sm:px-6 lg:px-8
+                    bg-gradient-to-br from-slate-900 via-[#1e3a8a] to-slate-950 relative overflow-hidden">
+            <div class="absolute -top-40 -left-40 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl
+                        pointer-events-none"></div>
+            <div class="absolute -bottom-40 -right-40 w-96 h-96 bg-sky-600/20 rounded-full blur-3xl
+                        pointer-events-none"></div>
 
             <div class="sm:mx-auto sm:w-full sm:max-w-md text-center z-10 mb-6">
                 <a href="/" class="inline-flex items-center justify-center group">
@@ -38,7 +42,8 @@
             </div>
 
             <div class="sm:mx-auto sm:w-full sm:max-w-md z-10">
-                <div class="bg-white/95 backdrop-blur-xl border border-slate-200/80 shadow-2xl rounded-2xl p-8 text-slate-900">
+                <div class="bg-white/95 backdrop-blur-xl border border-slate-200/80 shadow-2xl rounded-2xl
+                            p-8 text-slate-900">
                     {{ $slot ?? $content ?? '' }}
                     @yield('content')
                 </div>
