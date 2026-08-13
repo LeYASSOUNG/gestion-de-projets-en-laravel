@@ -6,10 +6,12 @@
  * Compile Tailwind CSS ainsi que le système de design modulaire de l'application.
  */
 
-/* ─── Directives Tailwind CSS ─── */
-@import "tailwindcss/base";
-@import "tailwindcss/components";
-@import "tailwindcss/utilities";
+/* ─── Directives Tailwind CSS v4 ─── */
+@import "tailwindcss";
+
+@theme {
+    --font-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+}
 
 /* ─── Modules CSS Personnalisés ─── */
 @import './variables.css';   /* Tokens de design : couleurs, typographie, ombres */
